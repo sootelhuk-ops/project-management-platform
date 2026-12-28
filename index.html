@@ -1,0 +1,4369 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منصة متابعة المشاريع</title><style>
+:root{--bg:#f3f5f8;--panel:white;--ink:#192536;--muted:#697789;--line:#e3e8ef;--nav:#101b2e;--blue:#175cd3;--red:#bd3434;--green:#16845b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Tahoma,Arial}body.dark{--bg:#111827;--panel:#1c2635;--ink:#e5ebf3;--muted:#9aa8ba;--line:#334155;--nav:#0a1120}.app{display:flex;min-height:100vh}.side{width:230px;background:var(--nav);padding:18px 12px;color:#dce6f3}.logo{font-size:17px;font-weight:bold;padding:8px 9px 22px}.menu button{display:block;width:100%;text-align:right;color:#c6d0df;background:none;border:0;padding:11px;border-radius:8px;cursor:pointer;font:inherit}.menu button.on,.menu button:hover{background:#ffffff17;color:white}.main{flex:1;min-width:0}.top{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:16px 25px;display:flex;justify-content:space-between;z-index:2}.wrap{max-width:1450px;margin:auto;padding:24px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.head h1{font-size:23px;margin:0}.muted{color:var(--muted);font-size:12px;margin-top:7px}.btn{border:0;border-radius:8px;padding:9px 12px;cursor:pointer;background:#edf2fa;color:var(--ink);font:inherit}.blue{background:var(--blue);color:white}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px}.card label{display:block;color:var(--muted);font-size:12px;margin-bottom:11px}.card strong{font-size:22px}.box{margin-bottom:14px}.split{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.title{font-weight:bold;margin-bottom:14px}.bar{display:grid;grid-template-columns:95px 1fr 35px;gap:9px;align-items:center;margin:14px 0;font-size:12px}.track{height:8px;background:#e9edf2;border-radius:10px;overflow:hidden}.fill{height:100%;background:var(--blue)}.fill.warn{background:#db9225}.tablebox{padding:0;overflow:hidden}.tablehead{padding:15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);background:var(--bg)}tr[data-id]{cursor:pointer}tr[data-id]:hover{background:var(--bg)}.badge{border-radius:20px;padding:5px 9px;background:#eaf1ff;color:#175cd3;font-size:11px}.red{background:#feeeee;color:#b42318}.amber{background:#fff5df;color:#975a00}.green{background:#e9f6ef;color:#16734d}.progress{display:flex;align-items:center;gap:7px}.progress .track{width:65px}.map{height:215px;position:relative;border-radius:9px;background:linear-gradient(25deg,#e7eff0,#f4f2e9);overflow:hidden}.road{position:absolute;top:45%;right:-5%;width:115%;height:2px;background:#c7d1d2;transform:rotate(-17deg)}.road.two{top:68%;transform:rotate(22deg)}.pin{position:absolute;width:14px;height:14px;border:3px solid white;border-radius:50%;background:var(--blue);box-shadow:0 1px 5px #0005;cursor:pointer}.pin.bad{background:#d33}.alert{background:#fff8e9;border:1px solid #f3dfa9;padding:11px;border-radius:8px;margin:8px 0;font-size:12px}.empty{text-align:center;color:var(--muted);padding:25px}.modalbg{position:fixed;inset:0;background:#101a2b99;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--panel);padding:20px;border-radius:12px}.modalgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.modalgrid div{border:1px solid var(--line);padding:10px;border-radius:8px}.modalgrid small{display:block;color:var(--muted);margin-bottom:5px}.close{float:left}.dept{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.dept .card{margin:0}.foot{text-align:center;color:var(--muted);font-size:11px;padding:14px}@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}@media(max-width:650px){.side{width:60px;padding:10px 5px}.logo{font-size:0;text-align:center}.logo:after{content:'◈';font-size:20px}.menu button{font-size:0;text-align:center;padding:12px 2px}.menu button:after{content:attr(data-icon);font-size:16px}.wrap{padding:15px 10px}.top{padding:14px}.head{align-items:flex-start;flex-direction:column}.modalgrid{grid-template-columns:1fr}.dept{grid-template-columns:1fr}}
+</style><div class="app"><aside class="side"><div class="logo">منصة متابعة المشاريع</div><nav class="menu" id="menu"></nav></aside><main class="main"><header class="top"><b id="topTitle">لوحة صاحب الشركة</b><div><button class="btn" onclick="theme()">◐</button> <button class="btn" id="sessionBtn" onclick="logout()">خروج</button></div></header><div class="wrap" id="view"></div></main></div><div id="modal"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+let DB={
+  "activity": [
+    {
+      "actor": "النظام",
+      "created_at": "2026-12-28T18:10:31.578Z",
+      "id": 1,
+      "text": "تم تجهيز البيانات التجريبية للمنصة"
+    }
+  ],
+  "items": [
+    {
+      "data": {
+        "budget": 4400000,
+        "cost": 3910000,
+        "crew": "فرقة أ",
+        "crews": [
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-101",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 10,
+            "name": "فرقة الحفر — P-101",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 7,
+            "name": "فرقة الدك — P-101",
+            "status": "بانتظار دورها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-101",
+            "status": "شغالة دلوقتي",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-101",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "تأخر توريد كابل 240مم من المورد",
+        "dept": "projects",
+        "district": "الصفا",
+        "durationDays": 90,
+        "engineers": [
+          "م. سارة الحربي",
+          "م. أحمد الشمري"
+        ],
+        "id": "P-101",
+        "lat": 21.578,
+        "lng": 39.202,
+        "manager": "م. خالد العمري",
+        "name": "مشروع تغذية محطة الصفا 110/13.8 وتوزيع كبائن",
+        "plannedProgress": 72,
+        "progress": 58,
+        "projectManager": "م. خالد العمري",
+        "qtyDone": 2436,
+        "qtyTotal": 4200,
+        "qtyUnit": "متر كابل",
+        "stage": 5,
+        "startOffset": -46,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. طارق السيد",
+        "value": 4850000
+      },
+      "id": "P-101",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 3300000,
+        "cost": 2980000,
+        "crew": "فرقة ب",
+        "crews": [
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-102",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 10,
+            "name": "فرقة الحفر — P-102",
+            "status": "شغالة دلوقتي",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 7,
+            "name": "فرقة الدك — P-102",
+            "status": "بانتظار دورها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-102",
+            "status": "بانتظار دورها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-102",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "اعتراض أهالي على مسار الحفرية",
+        "dept": "projects",
+        "district": "النزهة",
+        "durationDays": 80,
+        "engineers": [
+          "م. أحمد الشمري",
+          "م. سارة الحربي"
+        ],
+        "id": "P-102",
+        "lat": 21.598,
+        "lng": 39.178,
+        "manager": "م. خالد العمري",
+        "name": "إنشاء محطة فرعية جديدة — حي النزهة",
+        "plannedProgress": 55,
+        "progress": 41,
+        "projectManager": "م. خالد العمري",
+        "qtyDone": 1271,
+        "qtyTotal": 3100,
+        "qtyUnit": "متر كابل",
+        "stage": 4,
+        "startOffset": -38,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. محمود عبد الرحمن",
+        "value": 3620000
+      },
+      "id": "P-102",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 150000,
+        "cost": 121000,
+        "crew": "فرقة ج",
+        "crews": [
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-103",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 10,
+            "name": "فرقة الحفر — P-103",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 7,
+            "name": "فرقة الدك — P-103",
+            "status": "خلصت شغلها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-103",
+            "status": "خلصت شغلها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-103",
+            "status": "خلصت شغلها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "بانتظار تركيب العداد الأخير",
+        "dept": "connections",
+        "district": "الروضة",
+        "durationDays": 25,
+        "engineers": [
+          "م. ندى القاسم",
+          "م. محمد رضوان"
+        ],
+        "id": "P-103",
+        "lat": 21.563,
+        "lng": 39.168,
+        "manager": "أ. سامي الحربي",
+        "name": "توصيلات 8 عدادات جديدة وكابينة — حي الروضة",
+        "plannedProgress": 88,
+        "progress": 82,
+        "projectManager": "أ. سامي الحربي",
+        "qtyDone": 7,
+        "qtyTotal": 8,
+        "qtyUnit": "عداد",
+        "stage": 8,
+        "startOffset": -18,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. كريم فؤاد",
+        "value": 184000
+      },
+      "id": "P-103",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 112000,
+        "cost": 98000,
+        "crew": "فرقة ج",
+        "crews": [
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-104",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 10,
+            "name": "فرقة الحفر — P-104",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 7,
+            "name": "فرقة الدك — P-104",
+            "status": "شغالة دلوقتي",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-104",
+            "status": "خلصت شغلها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-104",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "إعادة أسفلت متأخرة بسبب مقاول الأسفلت",
+        "dept": "connections",
+        "district": "السلامة",
+        "durationDays": 21,
+        "engineers": [
+          "م. محمد رضوان",
+          "م. ندى القاسم"
+        ],
+        "id": "P-104",
+        "lat": 21.591,
+        "lng": 39.155,
+        "manager": "أ. سامي الحربي",
+        "name": "تركيب كابينة و4 عدادات — حي السلامة",
+        "plannedProgress": 70,
+        "progress": 64,
+        "projectManager": "أ. سامي الحربي",
+        "qtyDone": 3,
+        "qtyTotal": 4,
+        "qtyUnit": "عداد",
+        "stage": 6,
+        "startOffset": -14,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. ياسر النجار",
+        "value": 132500
+      },
+      "id": "P-104",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 42000,
+        "cost": 39000,
+        "crew": "فرقة طوارئ 1",
+        "crews": [
+          {
+            "lead": "أ. حسن محمود",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-105",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 10,
+            "name": "فرقة الحفر — P-105",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 7,
+            "name": "فرقة الدك — P-105",
+            "status": "بانتظار دورها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-105",
+            "status": "شغالة دلوقتي",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-105",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "صخرية التربة أبطأت الحفر",
+        "dept": "emergency",
+        "district": "الصفا",
+        "durationDays": 5,
+        "engineers": [
+          "م. علي حسن",
+          "م. إسلام فاروق"
+        ],
+        "id": "P-105",
+        "lat": 21.572,
+        "lng": 39.21,
+        "manager": "أ. ماجد الشهري",
+        "name": "كابل مضروب عند مشترك — حي الصفا",
+        "plannedProgress": 80,
+        "progress": 70,
+        "projectManager": "أ. ماجد الشهري",
+        "qtyDone": 126,
+        "qtyTotal": 180,
+        "qtyUnit": "متر كابل",
+        "stage": 5,
+        "startOffset": -3,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. حسام علي",
+        "value": 46800
+      },
+      "id": "P-105",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 10500,
+        "cost": 8600,
+        "crew": "فرقة طوارئ 2",
+        "crews": [
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-106",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 10,
+            "name": "فرقة الحفر — P-106",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 7,
+            "name": "فرقة الدك — P-106",
+            "status": "خلصت شغلها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-106",
+            "status": "خلصت شغلها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-106",
+            "status": "خلصت شغلها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "بانتظار اعتماد المستخلص",
+        "dept": "emergency",
+        "district": "الجامعة",
+        "durationDays": 3,
+        "engineers": [
+          "م. إسلام فاروق",
+          "م. علي حسن"
+        ],
+        "id": "P-106",
+        "lat": 21.489,
+        "lng": 39.236,
+        "manager": "أ. ماجد الشهري",
+        "name": "عداد محروق وتخريد القديم وتركيب جديد — حي الجامعة",
+        "plannedProgress": 95,
+        "progress": 92,
+        "projectManager": "أ. ماجد الشهري",
+        "qtyDone": 1,
+        "qtyTotal": 1,
+        "qtyUnit": "عداد",
+        "stage": 9,
+        "startOffset": -2,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. وليد رمضان",
+        "value": 12400
+      },
+      "id": "P-106",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 64000,
+        "cost": 61000,
+        "crew": "فرقة طوارئ 1",
+        "crews": [
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-107",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 10,
+            "name": "فرقة الحفر — P-107",
+            "status": "شغالة دلوقتي",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 7,
+            "name": "فرقة الدك — P-107",
+            "status": "بانتظار دورها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-107",
+            "status": "بانتظار دورها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-107",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "تحديد موقع القطع أخذ يومًا إضافيًا",
+        "dept": "emergency",
+        "district": "الفيصلية",
+        "durationDays": 6,
+        "engineers": [
+          "م. علي حسن",
+          "م. إسلام فاروق"
+        ],
+        "id": "P-107",
+        "lat": 21.52,
+        "lng": 39.19,
+        "manager": "أ. ماجد الشهري",
+        "name": "إصلاح كابل مقطوع بحفرية طرف ثالث — حي الفيصلية",
+        "plannedProgress": 75,
+        "progress": 45,
+        "projectManager": "أ. ماجد الشهري",
+        "qtyDone": 117,
+        "qtyTotal": 260,
+        "qtyUnit": "متر كابل",
+        "stage": 4,
+        "startOffset": -4,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. حسام علي",
+        "value": 73500
+      },
+      "id": "P-107",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 85000,
+        "cost": 81000,
+        "crew": "فرقة صيانة 1",
+        "crews": [
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-108",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 10,
+            "name": "فرقة الحفر — P-108",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 7,
+            "name": "فرقة الدك — P-108",
+            "status": "خلصت شغلها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-108",
+            "status": "خلصت شغلها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-108",
+            "status": "شغالة دلوقتي",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "",
+        "dept": "maintenance",
+        "district": "البوادي",
+        "durationDays": 16,
+        "engineers": [
+          "م. كريم الشاذلي",
+          "م. فاطمة الزهراء"
+        ],
+        "id": "P-108",
+        "lat": 21.545,
+        "lng": 39.148,
+        "manager": "م. رامي القحطاني",
+        "name": "استبدال كابينة محروقة — حي البوادي",
+        "plannedProgress": 82,
+        "progress": 76,
+        "projectManager": "م. رامي القحطاني",
+        "qtyDone": 1,
+        "qtyTotal": 1,
+        "qtyUnit": "كابينة",
+        "stage": 7,
+        "startOffset": -11,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. سامح إبراهيم",
+        "value": 96800
+      },
+      "id": "P-108",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 190000,
+        "cost": 142000,
+        "crew": "فرقة صيانة 2",
+        "crews": [
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-109",
+            "status": "شغالة دلوقتي",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 10,
+            "name": "فرقة الحفر — P-109",
+            "status": "بانتظار دورها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 7,
+            "name": "فرقة الدك — P-109",
+            "status": "بانتظار دورها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-109",
+            "status": "بانتظار دورها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-109",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "تصريح إغلاق الطريق لم يصدر بعد",
+        "dept": "maintenance",
+        "district": "العزيزية",
+        "durationDays": 30,
+        "engineers": [
+          "م. فاطمة الزهراء",
+          "م. كريم الشاذلي"
+        ],
+        "id": "P-109",
+        "lat": 21.435,
+        "lng": 39.205,
+        "manager": "م. رامي القحطاني",
+        "name": "صيانة محطة فرعية واستبدال قواطع — حي العزيزية",
+        "plannedProgress": 38,
+        "progress": 30,
+        "projectManager": "م. رامي القحطاني",
+        "qtyDone": 4,
+        "qtyTotal": 12,
+        "qtyUnit": "قاطع",
+        "stage": 3,
+        "startOffset": -9,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. عمرو خليل",
+        "value": 214000
+      },
+      "id": "P-109",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 32000,
+        "cost": 27100,
+        "crew": "فرقة د",
+        "crews": [
+          {
+            "lead": "أ. حسن محمود",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-110",
+            "status": "شغالة دلوقتي",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 10,
+            "name": "فرقة الحفر — P-110",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 7,
+            "name": "فرقة الدك — P-110",
+            "status": "خلصت شغلها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-110",
+            "status": "خلصت شغلها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-110",
+            "status": "خلصت شغلها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "المستخلص عند الاعتماد",
+        "dept": "connections",
+        "district": "الشرفية",
+        "durationDays": 18,
+        "engineers": [
+          "م. محمد رضوان",
+          "م. ندى القاسم"
+        ],
+        "id": "P-110",
+        "lat": 21.52,
+        "lng": 39.172,
+        "manager": "أ. سامي الحربي",
+        "name": "توصيلة مشترك واحد وكابينة صغيرة — حي الشرفية",
+        "plannedProgress": 100,
+        "progress": 96,
+        "projectManager": "أ. سامي الحربي",
+        "qtyDone": 1,
+        "qtyTotal": 1,
+        "qtyUnit": "عداد",
+        "stage": 10,
+        "startOffset": -20,
+        "status": "قيد الاعتماد",
+        "supervisor": "أ. ياسر النجار",
+        "value": 38600
+      },
+      "id": "P-110",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 6200000,
+        "cost": 5120000,
+        "crew": "فرقة أ",
+        "crews": [
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-111",
+            "status": "شغالة دلوقتي",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 10,
+            "name": "فرقة الحفر — P-111",
+            "status": "بانتظار دورها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 7,
+            "name": "فرقة الدك — P-111",
+            "status": "بانتظار دورها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-111",
+            "status": "بانتظار دورها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-111",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "تصاريح حفر على الطريق الساحلي قيد المراجعة",
+        "dept": "projects",
+        "district": "أبحر الجنوبية",
+        "durationDays": 140,
+        "engineers": [
+          "م. سارة الحربي",
+          "م. أحمد الشمري"
+        ],
+        "id": "P-111",
+        "lat": 21.72,
+        "lng": 39.115,
+        "manager": "م. خالد العمري",
+        "name": "مد كابلات من محطة 110 إلى 3 محطات صغيرة — أبحر الجنوبية",
+        "plannedProgress": 32,
+        "progress": 24,
+        "projectManager": "م. خالد العمري",
+        "qtyDone": 2352,
+        "qtyTotal": 9800,
+        "qtyUnit": "متر كابل",
+        "stage": 3,
+        "startOffset": -30,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. طارق السيد",
+        "value": 6900000
+      },
+      "id": "P-111",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 50000,
+        "cost": 44900,
+        "crew": "فرقة صيانة 1",
+        "crews": [
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-112",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 10,
+            "name": "فرقة الحفر — P-112",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 7,
+            "name": "فرقة الدك — P-112",
+            "status": "خلصت شغلها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-112",
+            "status": "خلصت شغلها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-112",
+            "status": "خلصت شغلها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "نقص عداد واحد بالمخزن",
+        "dept": "maintenance",
+        "district": "الحمدانية",
+        "durationDays": 10,
+        "engineers": [
+          "م. كريم الشاذلي",
+          "م. فاطمة الزهراء"
+        ],
+        "id": "P-112",
+        "lat": 21.66,
+        "lng": 39.16,
+        "manager": "م. رامي القحطاني",
+        "name": "عدادات محروقة متعددة بعد موجة حر — حي الحمدانية",
+        "plannedProgress": 90,
+        "progress": 85,
+        "projectManager": "م. رامي القحطاني",
+        "qtyDone": 5,
+        "qtyTotal": 6,
+        "qtyUnit": "عداد",
+        "stage": 8,
+        "startOffset": -7,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. سامح إبراهيم",
+        "value": 58700
+      },
+      "id": "P-112",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 46000,
+        "cost": 47300,
+        "crew": "فرقة طوارئ 2",
+        "crews": [
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-113",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 10,
+            "name": "فرقة الحفر — P-113",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 7,
+            "name": "فرقة الدك — P-113",
+            "status": "شغالة دلوقتي",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-113",
+            "status": "خلصت شغلها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-113",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "تسرب مياه داخل الحفرية",
+        "dept": "emergency",
+        "district": "المروة",
+        "durationDays": 7,
+        "engineers": [
+          "م. علي حسن",
+          "م. إسلام فاروق"
+        ],
+        "id": "P-113",
+        "lat": 21.61,
+        "lng": 39.21,
+        "manager": "أ. ماجد الشهري",
+        "name": "حفرية طارئة وتوصيل من أقرب كابينة — حي المروة",
+        "plannedProgress": 78,
+        "progress": 66,
+        "projectManager": "أ. ماجد الشهري",
+        "qtyDone": 145,
+        "qtyTotal": 220,
+        "qtyUnit": "متر كابل",
+        "stage": 6,
+        "startOffset": -5,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. حسام علي",
+        "value": 52900
+      },
+      "id": "P-113",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 820000,
+        "cost": 684000,
+        "crew": "فرقة محطات 1",
+        "crews": [
+          {
+            "lead": "أ. حسن محمود",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-115",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 10,
+            "name": "فرقة الحفر — P-115",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 7,
+            "name": "فرقة الدك — P-115",
+            "status": "شغالة دلوقتي",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-115",
+            "status": "خلصت شغلها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-115",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "انتظار فصل مجدول من شركة الكهرباء",
+        "dept": "stations",
+        "district": "الرويس",
+        "durationDays": 45,
+        "engineers": [
+          "م. مريم عادل",
+          "م. يوسف ناصر"
+        ],
+        "id": "P-115",
+        "lat": 21.512,
+        "lng": 39.185,
+        "manager": "م. عمر فاروق",
+        "name": "برنامج صيانة محطة تحويل 110/13.8 واختبار حمايات — حي الرويس",
+        "plannedProgress": 70,
+        "progress": 62,
+        "projectManager": "م. عمر فاروق",
+        "qtyDone": 11,
+        "qtyTotal": 18,
+        "qtyUnit": "مهمة برنامج",
+        "stage": 6,
+        "startOffset": -24,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. شريف عادل",
+        "value": 920000
+      },
+      "id": "P-115",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 305000,
+        "cost": 241000,
+        "crew": "فرقة برامج",
+        "crews": [
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-116",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 10,
+            "name": "فرقة الحفر — P-116",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 7,
+            "name": "فرقة الدك — P-116",
+            "status": "خلصت شغلها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-116",
+            "status": "خلصت شغلها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-116",
+            "status": "خلصت شغلها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "محطة أخيرة بانتظار إشارة الاتصال",
+        "dept": "stations",
+        "district": "النسيم",
+        "durationDays": 26,
+        "engineers": [
+          "م. يوسف ناصر",
+          "م. مريم عادل"
+        ],
+        "id": "P-116",
+        "lat": 21.628,
+        "lng": 39.225,
+        "manager": "م. عمر فاروق",
+        "name": "تركيب وبرمجة وحدات قياس ومراقبة بمحطات صغيرة — حي النسيم",
+        "plannedProgress": 88,
+        "progress": 84,
+        "projectManager": "م. عمر فاروق",
+        "qtyDone": 8,
+        "qtyTotal": 9,
+        "qtyUnit": "محطة صغيرة",
+        "stage": 8,
+        "startOffset": -16,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. بهاء الدين سامي",
+        "value": 348000
+      },
+      "id": "P-116",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 2400000,
+        "cost": 2010000,
+        "crew": "فرقة خاصة 1",
+        "crews": [
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-117",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 10,
+            "name": "فرقة الحفر — P-117",
+            "status": "خلصت شغلها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 7,
+            "name": "فرقة الدك — P-117",
+            "status": "بانتظار دورها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-117",
+            "status": "شغالة دلوقتي",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-117",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "تنسيق أعمال المالك داخل المجمع",
+        "dept": "special",
+        "district": "الحمراء",
+        "durationDays": 60,
+        "engineers": [
+          "م. عمر سامي",
+          "م. ليلى حسن"
+        ],
+        "id": "P-117",
+        "lat": 21.523,
+        "lng": 39.148,
+        "manager": "م. دينا الشريف",
+        "name": "مشروع خاص (شغل خارجي لمالك خاص، مش موجّه من شركة الكهرباء): تغذية مجمع تجاري بمحطة وكبائن — حي الحمراء",
+        "plannedProgress": 64,
+        "progress": 55,
+        "projectManager": "م. دينا الشريف",
+        "qtyDone": 1430,
+        "qtyTotal": 2600,
+        "qtyUnit": "متر كابل",
+        "stage": 5,
+        "startOffset": -28,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. هبة سامح",
+        "value": 2750000
+      },
+      "id": "P-117",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 1750000,
+        "cost": 1540000,
+        "crew": "فرقة خاصة 2",
+        "crews": [
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-118",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 10,
+            "name": "فرقة الحفر — P-118",
+            "status": "شغالة دلوقتي",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 7,
+            "name": "فرقة الدك — P-118",
+            "status": "بانتظار دورها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-118",
+            "status": "بانتظار دورها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-118",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "اعتماد مسار التحويل من الجهة المالكة",
+        "dept": "special",
+        "district": "الشاطئ",
+        "durationDays": 55,
+        "engineers": [
+          "م. ليلى حسن",
+          "م. عمر سامي"
+        ],
+        "id": "P-118",
+        "lat": 21.578,
+        "lng": 39.108,
+        "manager": "م. دينا الشريف",
+        "name": "مشروع خاص (شغل خارجي لجهة تطوير، مش موجّه من شركة الكهرباء): نقل كابلات وتحويل مسار — حي الشاطئ",
+        "plannedProgress": 47,
+        "progress": 38,
+        "projectManager": "م. دينا الشريف",
+        "qtyDone": 722,
+        "qtyTotal": 1900,
+        "qtyUnit": "متر كابل",
+        "stage": 4,
+        "startOffset": -20,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. رنا مصطفى",
+        "value": 1980000
+      },
+      "id": "P-118",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "budget": 205000,
+        "cost": 93000,
+        "crew": "فرقة د",
+        "crews": [
+          {
+            "lead": "أ. رضا عبد الله",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety) — P-114",
+            "status": "بانتظار دورها",
+            "task": "تركيب السيفتي قبل التنفيذ: إنارة وحواجز خرسانية ولوحات، وإزالته بعد انتهاء الموقع",
+            "type": "سيفتي"
+          },
+          {
+            "lead": "أ. حسن محمود",
+            "members": 10,
+            "name": "فرقة الحفر — P-114",
+            "status": "بانتظار دورها",
+            "task": "حفر الحفريات والمسارات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. إبراهيم علي",
+            "members": 7,
+            "name": "فرقة الدك — P-114",
+            "status": "بانتظار دورها",
+            "task": "الدفن والدك على طبقات",
+            "type": "دك"
+          },
+          {
+            "lead": "أ. مصطفى كامل",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات — P-114",
+            "status": "بانتظار دورها",
+            "task": "سحب وتركيب الكابلات والوصلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. أشرف حسين",
+            "members": 8,
+            "name": "فرقة الأسفلت — P-114",
+            "status": "بانتظار دورها",
+            "task": "إعادة الأسفلت بعد الدفن والدك",
+            "type": "أسفلت"
+          }
+        ],
+        "delayReason": "الكشفية أظهرت حاجة لتقوية الكابينة",
+        "dept": "connections",
+        "district": "الزهراء",
+        "durationDays": 28,
+        "engineers": [
+          "م. محمد رضوان",
+          "م. ندى القاسم"
+        ],
+        "id": "P-114",
+        "lat": 21.575,
+        "lng": 39.14,
+        "manager": "أ. سامي الحربي",
+        "name": "توصيلات 10 عدادات لمبنى تجاري — حي الزهراء",
+        "plannedProgress": 25,
+        "progress": 18,
+        "projectManager": "أ. سامي الحربي",
+        "qtyDone": 2,
+        "qtyTotal": 10,
+        "qtyUnit": "عداد",
+        "stage": 2,
+        "startOffset": -6,
+        "status": "قيد التنفيذ",
+        "supervisor": "أ. ياسر النجار",
+        "value": 246000
+      },
+      "id": "P-114",
+      "kind": "project"
+    },
+    {
+      "data": {
+        "amount": 38600,
+        "approved": 38600,
+        "deductions": 0,
+        "dept": "connections",
+        "id": "C-501",
+        "paid": 0,
+        "projectId": "P-110",
+        "retention": 1930,
+        "status": "غير مصروف",
+        "submittedOffset": -4,
+        "waitingOn": "المالية — بانتظار دورة الصرف"
+      },
+      "id": "C-501",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 12400,
+        "approved": 12400,
+        "deductions": 0,
+        "dept": "emergency",
+        "id": "C-502",
+        "paid": 12400,
+        "projectId": "P-106",
+        "retention": 620,
+        "status": "مصروف",
+        "submittedOffset": -2,
+        "waitingOn": ""
+      },
+      "id": "C-502",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 150900,
+        "approved": 150900,
+        "deductions": 3200,
+        "dept": "connections",
+        "id": "C-503",
+        "paid": 0,
+        "projectId": "P-103",
+        "retention": 7545,
+        "status": "غير مصروف",
+        "submittedOffset": -9,
+        "waitingOn": "اعتماد شركة الكهرباء"
+      },
+      "id": "C-503",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 1450000,
+        "approved": 1385000,
+        "deductions": 65000,
+        "dept": "projects",
+        "id": "C-504",
+        "paid": 1385000,
+        "projectId": "P-101",
+        "retention": 72500,
+        "status": "مصروف",
+        "submittedOffset": -21,
+        "waitingOn": ""
+      },
+      "id": "C-504",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 1160000,
+        "approved": 0,
+        "deductions": 0,
+        "dept": "projects",
+        "id": "C-505",
+        "paid": 0,
+        "projectId": "P-101",
+        "retention": 58000,
+        "status": "مقدم",
+        "submittedOffset": -6,
+        "waitingOn": "مراجعة الكميات عند المستخلصات"
+      },
+      "id": "C-505",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 72600,
+        "approved": 72600,
+        "deductions": 1800,
+        "dept": "maintenance",
+        "id": "C-506",
+        "paid": 0,
+        "projectId": "P-108",
+        "retention": 3630,
+        "status": "غير مصروف",
+        "submittedOffset": -13,
+        "waitingOn": "المالية — خصم قيد التسوية"
+      },
+      "id": "C-506",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 32760,
+        "approved": 0,
+        "deductions": 0,
+        "dept": "emergency",
+        "id": "C-507",
+        "paid": 0,
+        "projectId": "P-105",
+        "retention": 1638,
+        "status": "مقدم",
+        "submittedOffset": -1,
+        "waitingOn": "اعتماد مدير الطوارئ"
+      },
+      "id": "C-507",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 980000,
+        "approved": 940000,
+        "deductions": 40000,
+        "dept": "projects",
+        "id": "C-508",
+        "paid": 940000,
+        "projectId": "P-102",
+        "retention": 49000,
+        "status": "مصروف",
+        "submittedOffset": -17,
+        "waitingOn": ""
+      },
+      "id": "C-508",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 84800,
+        "approved": 84800,
+        "deductions": 0,
+        "dept": "connections",
+        "id": "C-509",
+        "paid": 84800,
+        "projectId": "P-104",
+        "retention": 4240,
+        "status": "مصروف",
+        "submittedOffset": -8,
+        "waitingOn": ""
+      },
+      "id": "C-509",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 49895,
+        "approved": 49895,
+        "deductions": 0,
+        "dept": "maintenance",
+        "id": "C-510",
+        "paid": 0,
+        "projectId": "P-112",
+        "retention": 2495,
+        "status": "غير مصروف",
+        "submittedOffset": -3,
+        "waitingOn": "المالية"
+      },
+      "id": "C-510",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 1242000,
+        "approved": 0,
+        "deductions": 0,
+        "dept": "projects",
+        "id": "C-511",
+        "paid": 0,
+        "projectId": "P-111",
+        "retention": 62100,
+        "status": "مقدم",
+        "submittedOffset": -11,
+        "waitingOn": "اعتماد الإدارة العليا لقيمة المستخلص"
+      },
+      "id": "C-511",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 570400,
+        "approved": 570400,
+        "deductions": 4200,
+        "dept": "stations",
+        "id": "C-513",
+        "paid": 0,
+        "projectId": "P-115",
+        "retention": 28520,
+        "status": "غير مصروف",
+        "submittedOffset": -10,
+        "waitingOn": "المالية — مراجعة بنود الاختبارات"
+      },
+      "id": "C-513",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 292320,
+        "approved": 292320,
+        "deductions": 0,
+        "dept": "stations",
+        "id": "C-514",
+        "paid": 292320,
+        "projectId": "P-116",
+        "retention": 14616,
+        "status": "مصروف",
+        "submittedOffset": -12,
+        "waitingOn": ""
+      },
+      "id": "C-514",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 825000,
+        "approved": 825000,
+        "deductions": 15000,
+        "dept": "special",
+        "id": "C-515",
+        "paid": 0,
+        "projectId": "P-117",
+        "retention": 41250,
+        "status": "غير مصروف",
+        "submittedOffset": -7,
+        "waitingOn": "المالية — اعتماد المالك للمستخلص"
+      },
+      "id": "C-515",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 594000,
+        "approved": 0,
+        "deductions": 0,
+        "dept": "special",
+        "id": "C-516",
+        "paid": 0,
+        "projectId": "P-118",
+        "retention": 29700,
+        "status": "مقدم",
+        "submittedOffset": -4,
+        "waitingOn": "مراجعة كميات التحويل عند المستخلصات"
+      },
+      "id": "C-516",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "amount": 34914,
+        "approved": 34914,
+        "deductions": 950,
+        "dept": "emergency",
+        "id": "C-512",
+        "paid": 0,
+        "projectId": "P-113",
+        "retention": 1746,
+        "status": "غير مصروف",
+        "submittedOffset": -15,
+        "waitingOn": "المالية — أقدم غير مصروف"
+      },
+      "id": "C-512",
+      "kind": "claim"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "maintenance",
+        "deptSay": "الفرقة جاهزة والمعدات محجوزة من 3 أيام",
+        "execComment": "تصعيد لمدير المشاريع ومتابعة يومية مع الوحدة",
+        "history": [
+          {
+            "offset": -9,
+            "text": "ظهر العائق عند طلب التصريح"
+          },
+          {
+            "offset": -7,
+            "text": "رد قسم التصاريح: الملف عند الأمانة"
+          },
+          {
+            "offset": -5,
+            "text": "تعليق الإدارة: تصعيد ومتابعة يومية"
+          }
+        ],
+        "id": "O-01",
+        "openedOffset": -9,
+        "ownerDept": "permits",
+        "ownerReply": "الوحدة: الملف عند الأمانة وبانتظار توقيع",
+        "projectId": "P-109",
+        "status": "مفتوح",
+        "title": "تصريح إغلاق طريق لم يصدر لمحطة العزيزية"
+      },
+      "id": "O-01",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "projects",
+        "deptSay": "الحفرية جاهزة والكابل لم يصل",
+        "execComment": "اعتماد شراء عاجل من مورد بديل لجزء من الكمية",
+        "history": [
+          {
+            "offset": -6,
+            "text": "ظهر عند جدولة تركيب الكابل"
+          },
+          {
+            "offset": -4,
+            "text": "رد المشتريات بموعد الشحنة"
+          }
+        ],
+        "id": "O-02",
+        "openedOffset": -6,
+        "ownerDept": "projects",
+        "ownerReply": "المشتريات: الشحنة تصل خلال 4 أيام",
+        "projectId": "P-101",
+        "status": "مفتوح",
+        "title": "نقص كابل 240مم بالمخزن لمشروع الصفا"
+      },
+      "id": "O-02",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "projects",
+        "deptSay": "السيفتي ركّب الخرصانات والأهالي يطالبون بتغيير المسار",
+        "execComment": "اجتماع مع ممثل الحي خلال 48 ساعة",
+        "history": [
+          {
+            "offset": -12,
+            "text": "ظهر أثناء تركيب الخرصانات"
+          },
+          {
+            "offset": -9,
+            "text": "تنسيق السيفتي مع الحي"
+          },
+          {
+            "offset": -3,
+            "text": "تعليق الإدارة: اجتماع خلال 48 ساعة"
+          }
+        ],
+        "id": "O-03",
+        "openedOffset": -12,
+        "ownerDept": "safety",
+        "ownerReply": "السيفتي: جارٍ التنسيق مع الحي وشركة الكهرباء",
+        "projectId": "P-102",
+        "status": "مفتوح",
+        "title": "اعتراض أهالي على مسار حفرية النزهة"
+      },
+      "id": "O-03",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "emergency",
+        "deptSay": "يحتاج شفط وعزل قبل الدفن",
+        "execComment": "",
+        "history": [
+          {
+            "offset": -2,
+            "text": "ظهر أثناء الدفن والدك"
+          }
+        ],
+        "id": "O-04",
+        "openedOffset": -2,
+        "ownerDept": "emergency",
+        "ownerReply": "الطوارئ: تم طلب مضخة إضافية",
+        "projectId": "P-113",
+        "status": "مفتوح",
+        "title": "تسرب مياه داخل حفرية المروة"
+      },
+      "id": "O-04",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "emergency",
+        "deptSay": "المستخلص معتمد ولم يُصرف",
+        "execComment": "أولوية صرف في الدورة القادمة",
+        "history": [
+          {
+            "offset": -15,
+            "text": "اعتماد المستخلص"
+          },
+          {
+            "offset": -10,
+            "text": "رد المالية عن الخصم"
+          },
+          {
+            "offset": -4,
+            "text": "تعليق الإدارة: أولوية صرف"
+          }
+        ],
+        "id": "O-05",
+        "openedOffset": -15,
+        "ownerDept": "finance",
+        "ownerReply": "المالية: خصم 950 قيد التسوية مع شركة الكهرباء",
+        "projectId": "P-113",
+        "status": "مفتوح",
+        "title": "مستخلص C-512 غير مصروف منذ 15 يومًا"
+      },
+      "id": "O-05",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "maintenance",
+        "deptSay": "5 من 6 عدادات رُكّبت",
+        "execComment": "",
+        "history": [
+          {
+            "offset": -3,
+            "text": "ظهر عند التركيب"
+          }
+        ],
+        "id": "O-06",
+        "openedOffset": -3,
+        "ownerDept": "maintenance",
+        "ownerReply": "المخزن: دفعة عدادات تصل غدًا",
+        "projectId": "P-112",
+        "status": "مفتوح",
+        "title": "نقص عداد واحد بمخزن الحمدانية"
+      },
+      "id": "O-06",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": -1,
+        "dept": "connections",
+        "deptSay": "الحفرية مدفونة ومدكوكة بانتظار الأسفلت",
+        "execComment": "",
+        "history": [
+          {
+            "offset": -5,
+            "text": "ظهر بعد الدفن والدك"
+          },
+          {
+            "offset": -1,
+            "text": "أُقفل بعد إعادة الأسفلت"
+          }
+        ],
+        "id": "O-07",
+        "openedOffset": -5,
+        "ownerDept": "connections",
+        "ownerReply": "تمت إعادة السفلتة وإغلاق العائق",
+        "projectId": "P-104",
+        "status": "مقفل",
+        "title": "مقاول الأسفلت تأخر عن إعادة سفلتة السلامة"
+      },
+      "id": "O-07",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "stations",
+        "deptSay": "اختبارات الحمايات تحتاج فصلًا مجدولًا",
+        "execComment": "متابعة مع إدارة التشغيل وتصعيد عند الحاجة",
+        "history": [
+          {
+            "offset": -8,
+            "text": "تقديم طلب الفصل المجدول"
+          },
+          {
+            "offset": -5,
+            "text": "رد القسم: الطلب عند شركة الكهرباء"
+          }
+        ],
+        "id": "O-09",
+        "openedOffset": -8,
+        "ownerDept": "stations",
+        "ownerReply": "المحطات والبرامج: الطلب عند شركة الكهرباء منذ أسبوع",
+        "projectId": "P-115",
+        "status": "مفتوح",
+        "title": "فصل مجدول لمحطة الرويس لم يُعتمد بعد"
+      },
+      "id": "O-09",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "special",
+        "deptSay": "الحفرية جاهزة ومسار التحويل بانتظار اعتماد الجهة المالكة",
+        "execComment": "حضور الإدارة لاجتماع التنسيق",
+        "history": [
+          {
+            "offset": -11,
+            "text": "تقديم مسار التحويل للاعتماد"
+          },
+          {
+            "offset": -6,
+            "text": "رد القسم: اجتماع تنسيق"
+          }
+        ],
+        "id": "O-10",
+        "openedOffset": -11,
+        "ownerDept": "special",
+        "ownerReply": "المشاريع الخاصة: اجتماع تنسيق هذا الأسبوع",
+        "projectId": "P-118",
+        "status": "مفتوح",
+        "title": "اعتماد مسار تحويل الكابلات بالشاطئ لم يصدر"
+      },
+      "id": "O-10",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "finance",
+        "deptSay": "الخصومات معلقة وتؤخر الصرف",
+        "execComment": "حسم الخصومات قبل دورة الصرف القادمة",
+        "history": [
+          {
+            "offset": -13,
+            "text": "ظهر عند مراجعة المستخلصات"
+          },
+          {
+            "offset": -6,
+            "text": "رد المالية بموعد التسوية"
+          }
+        ],
+        "id": "O-11",
+        "openedOffset": -13,
+        "ownerDept": "finance",
+        "ownerReply": "المالية: اجتماع تسوية هذا الأسبوع",
+        "projectId": "P-101",
+        "status": "مفتوح",
+        "title": "خصومات مستخلصات الإنشاءات قيد التسوية مع شركة الكهرباء"
+      },
+      "id": "O-11",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "hr",
+        "deptSay": "إقامتان تنتهيان خلال 24 يومًا",
+        "execComment": "متابعة يومية حتى الإصدار",
+        "history": [
+          {
+            "offset": -5,
+            "text": "تنبيه انتهاءات شؤون الموظفين"
+          }
+        ],
+        "id": "O-12",
+        "openedOffset": -5,
+        "ownerDept": "hr",
+        "ownerReply": "شؤون الموظفين: ملفات التجديد قيد التنفيذ",
+        "projectId": "P-107",
+        "status": "مفتوح",
+        "title": "تجديد إقامات فرق الطوارئ والمستودع قبل الانتهاء"
+      },
+      "id": "O-12",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "warehouse",
+        "deptSay": "الرصيد 1850 مترًا وحد الأمان 2500",
+        "execComment": "شراء عاجل لجزء من الكمية بقرار الإدارة",
+        "history": [
+          {
+            "offset": -6,
+            "text": "تنبيه رصيد المستودع"
+          }
+        ],
+        "id": "O-13",
+        "openedOffset": -6,
+        "ownerDept": "warehouse",
+        "ownerReply": "المستودع: طلب توريد من شركة الكهرباء قيد المتابعة",
+        "projectId": "P-101",
+        "status": "مفتوح",
+        "title": "نقص كابل 240مم بالمستودع عن حد الأمان"
+      },
+      "id": "O-13",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "workshop",
+        "deptSay": "السيارة تعمل يوميًا بالمواقع",
+        "execComment": "عدم خروج السيارة بعد الانتهاء قبل التجديد",
+        "history": [
+          {
+            "offset": -3,
+            "text": "تنبيه انتهاءات الورشة"
+          }
+        ],
+        "id": "O-14",
+        "openedOffset": -3,
+        "ownerDept": "workshop",
+        "ownerReply": "الورشة: حجز فحص وتجديد هذا الأسبوع",
+        "projectId": "P-107",
+        "status": "مفتوح",
+        "title": "استمارة سيارة فرقة طوارئ 1 تنتهي خلال 16 يومًا"
+      },
+      "id": "O-14",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "hr",
+        "deptSay": "الفرقة تطالب بصرف الرواتب",
+        "execComment": "شؤون الموظفين توضح للفرقة موعد الصرف وصاحب الشركة يراجع السيولة",
+        "history": [
+          {
+            "offset": -12,
+            "text": "تأخر الرواتب عن موعدها"
+          },
+          {
+            "offset": -8,
+            "text": "توضيح شؤون الموظفين للفرقة"
+          }
+        ],
+        "id": "O-15",
+        "openedOffset": -12,
+        "ownerDept": "finance",
+        "ownerReply": "المالية: الصرف مرتبط بدورة مستخلصات الإنشاءات",
+        "projectId": "P-101",
+        "status": "مفتوح",
+        "title": "رواتب فرقة تمديد الكابلات أ متأخرة 12 يومًا"
+      },
+      "id": "O-15",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "projects",
+        "deptSay": "الكشفية انتهت والتصريح شرط بدء الحفر",
+        "execComment": "متابعة أسبوعية وتقرير للإدارة",
+        "history": [
+          {
+            "offset": -14,
+            "text": "تقديم طلب التصريح"
+          },
+          {
+            "offset": -10,
+            "text": "رد الوحدة: مراجعة فنية"
+          }
+        ],
+        "id": "O-08",
+        "openedOffset": -14,
+        "ownerDept": "permits",
+        "ownerReply": "الوحدة: مراجعة فنية عند الجهة المالكة للطريق",
+        "projectId": "P-111",
+        "status": "مفتوح",
+        "title": "تصاريح الطريق الساحلي لمشروع أبحر"
+      },
+      "id": "O-08",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "actual": 588000,
+        "budget": 620000,
+        "category": "حفر وأسفلت",
+        "id": "K-1",
+        "item": "حفر آلي بالمتر الطولي",
+        "source": "كشوفات الفرق اليومية",
+        "sub": "حفر الحفريات"
+      },
+      "id": "K-1",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 171000,
+        "budget": 140000,
+        "category": "حفر وأسفلت",
+        "id": "K-2",
+        "item": "حفر يدوي حول الخدمات القائمة",
+        "source": "كشوفات الفرق اليومية",
+        "sub": "حفر الحفريات"
+      },
+      "id": "K-2",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 296000,
+        "budget": 310000,
+        "category": "حفر وأسفلت",
+        "id": "K-3",
+        "item": "أسفلت ساخن وإعادة سفلتة",
+        "source": "فواتير مقاول الأسفلت",
+        "sub": "إعادة الأسفلت"
+      },
+      "id": "K-3",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 118500,
+        "budget": 120000,
+        "category": "حفر وأسفلت",
+        "id": "K-4",
+        "item": "رمل دفن ودك على طبقات",
+        "source": "أذونات صرف المخزن",
+        "sub": "الدفن والدك"
+      },
+      "id": "K-4",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 1045000,
+        "budget": 980000,
+        "category": "كابلات ومواد",
+        "id": "K-5",
+        "item": "كابل 240مم جهد متوسط",
+        "source": "فواتير المورد",
+        "sub": "كابلات"
+      },
+      "id": "K-5",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 431000,
+        "budget": 460000,
+        "category": "كابلات ومواد",
+        "id": "K-6",
+        "item": "كابل 95مم جهد منخفض",
+        "source": "فواتير المورد",
+        "sub": "كابلات"
+      },
+      "id": "K-6",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 362000,
+        "budget": 380000,
+        "category": "كابلات ومواد",
+        "id": "K-7",
+        "item": "كبائن توزيع",
+        "source": "أذونات صرف المخزن",
+        "sub": "كبائن وعدادات"
+      },
+      "id": "K-7",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 198000,
+        "budget": 210000,
+        "category": "كابلات ومواد",
+        "id": "K-8",
+        "item": "عدادات ومحولات تيار",
+        "source": "أذونات صرف المخزن",
+        "sub": "كبائن وعدادات"
+      },
+      "id": "K-8",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 389000,
+        "budget": 340000,
+        "category": "معدات",
+        "id": "K-9",
+        "item": "حفارات وشيولات (إيجار)",
+        "source": "عقود الإيجار",
+        "sub": "معدات ثقيلة"
+      },
+      "id": "K-9",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 88000,
+        "budget": 95000,
+        "category": "معدات",
+        "id": "K-10",
+        "item": "رافعات وونشات",
+        "source": "عقود الإيجار",
+        "sub": "معدات ثقيلة"
+      },
+      "id": "K-10",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 501000,
+        "budget": 520000,
+        "category": "عمالة",
+        "id": "K-11",
+        "item": "أجور فرق الحفر والتركيب",
+        "source": "كشوفات الرواتب",
+        "sub": "فرق التنفيذ"
+      },
+      "id": "K-11",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 112000,
+        "budget": 80000,
+        "category": "عمالة",
+        "id": "K-12",
+        "item": "عمل إضافي طوارئ",
+        "source": "كشوفات الرواتب",
+        "sub": "فرق التنفيذ"
+      },
+      "id": "K-12",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 61000,
+        "budget": 65000,
+        "category": "سيفتي وتصاريح",
+        "id": "K-13",
+        "item": "خرصانات وإنارة ولوحات إرشادية",
+        "source": "فواتير مورد السيفتي",
+        "sub": "سيفتي"
+      },
+      "id": "K-13",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 47500,
+        "budget": 45000,
+        "category": "سيفتي وتصاريح",
+        "id": "K-14",
+        "item": "رسوم تصاريح حفر وإغلاق طرق",
+        "source": "إيصالات الجهات",
+        "sub": "تصاريح"
+      },
+      "id": "K-14",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 149000,
+        "budget": 130000,
+        "category": "مصاريف عامة ومحروقات",
+        "id": "K-15",
+        "item": "ديزل المعدات والسيارات",
+        "source": "كشوفات المحطة",
+        "sub": "محروقات"
+      },
+      "id": "K-15",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "actual": 54000,
+        "budget": 60000,
+        "category": "مصاريف عامة ومحروقات",
+        "id": "K-16",
+        "item": "مصاريف مكتبية ونقل",
+        "source": "فواتير عامة",
+        "sub": "عامة"
+      },
+      "id": "K-16",
+      "kind": "cost"
+    },
+    {
+      "data": {
+        "dept": "projects",
+        "id": "R-1",
+        "impact": 5,
+        "mitigation": "مورد بديل معتمد ومخزون أمان 15%",
+        "probability": 4,
+        "title": "تأخر توريد الكابلات يوقف 3 مواقع"
+      },
+      "id": "R-1",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "dept": "projects",
+        "id": "R-2",
+        "impact": 4,
+        "mitigation": "تنسيق مبكر مع الحي ولوحات إرشادية",
+        "probability": 3,
+        "title": "اعتراضات أهالي على الحفريات داخل الأحياء"
+      },
+      "id": "R-2",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "dept": "emergency",
+        "id": "R-3",
+        "impact": 5,
+        "mitigation": "كشفية دقيقة وأجهزة تحديد خدمات قبل الحفر",
+        "probability": 3,
+        "title": "ضرب كابلات قائمة أثناء الحفر"
+      },
+      "id": "R-3",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "dept": "finance",
+        "id": "R-4",
+        "impact": 4,
+        "mitigation": "متابعة أسبوعية وتصعيد غير المصروف فوق 14 يومًا",
+        "probability": 4,
+        "title": "تأخر صرف المستخلصات يضغط السيولة"
+      },
+      "id": "R-4",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "dept": "maintenance",
+        "id": "R-5",
+        "impact": 3,
+        "mitigation": "فرق طوارئ إضافية ومخزون عدادات",
+        "probability": 4,
+        "title": "موجة حر ترفع أعطال العدادات والمحطات"
+      },
+      "id": "R-5",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "dept": "safety",
+        "id": "R-6",
+        "impact": 5,
+        "mitigation": "خرصانات وإنارة وتفتيش سيفتي يومي",
+        "probability": 2,
+        "title": "إصابات عمل في الحفريات المفتوحة"
+      },
+      "id": "R-6",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "dept": "projects",
+        "id": "R-7",
+        "impact": 3,
+        "mitigation": "تثبيت أسعار بعقود إطارية ربع سنوية",
+        "probability": 3,
+        "title": "ارتفاع أسعار النحاس والكابلات"
+      },
+      "id": "R-7",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "dept": "stations",
+        "id": "R-9",
+        "impact": 5,
+        "mitigation": "مراجعة مزدوجة للإعدادات واختبار قبل التشغيل",
+        "probability": 2,
+        "title": "خطأ برمجة حمايات يسبب فصلًا غير مجدول"
+      },
+      "id": "R-9",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "dept": "special",
+        "id": "R-10",
+        "impact": 4,
+        "mitigation": "أوامر تغيير مكتوبة واعتماد قبل التنفيذ",
+        "probability": 3,
+        "title": "تغير نطاق المشاريع الخاصة بطلب المالك يرفع التكلفة"
+      },
+      "id": "R-10",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "dept": "permits",
+        "id": "R-8",
+        "impact": 3,
+        "mitigation": "تقديم مبكر وملف كامل من أول مرة",
+        "probability": 4,
+        "title": "تأخر تصاريح إغلاق الطرق"
+      },
+      "id": "R-8",
+      "kind": "risk"
+    },
+    {
+      "data": {
+        "crews": [
+          {
+            "location": "الصفا — تركيب كابل",
+            "members": 12,
+            "name": "فرقة تمديد الكابلات أ",
+            "task": "سحب كابل 240مم"
+          },
+          {
+            "location": "النزهة — حفر",
+            "members": 10,
+            "name": "فرقة الحفر ب",
+            "task": "حفر الحفرية الرئيسية"
+          },
+          {
+            "location": "الروضة",
+            "members": 6,
+            "name": "فرقة تمديد الكابلات ج (توصيلات)",
+            "task": "تركيب العداد الأخير والتوصيل"
+          },
+          {
+            "location": "الفيصلية",
+            "members": 8,
+            "name": "فرقة الحفر — طوارئ 1",
+            "task": "تحديد وإصلاح الكابل المقطوع"
+          },
+          {
+            "location": "المروة",
+            "members": 7,
+            "name": "فرقة الدك — طوارئ 2",
+            "task": "شفط مياه واستكمال الدفن والدك"
+          },
+          {
+            "location": "الحمدانية / البوادي",
+            "members": 6,
+            "name": "فرقة الأسفلت — صيانة 1",
+            "task": "إعادة الأسفلت وتركيب العدادات"
+          },
+          {
+            "location": "الرويس — محطة تحويل",
+            "members": 9,
+            "name": "فرقة محطات 1",
+            "task": "اختبار حمايات وقياسات"
+          },
+          {
+            "location": "النسيم",
+            "members": 5,
+            "name": "فرقة برامج",
+            "task": "برمجة وحدات القياس والمراقبة"
+          },
+          {
+            "location": "الحمراء — مجمع تجاري",
+            "members": 11,
+            "name": "فرقة خاصة 1",
+            "task": "سحب كابلات التغذية"
+          },
+          {
+            "location": "الشاطئ",
+            "members": 9,
+            "name": "فرقة خاصة 2",
+            "task": "حفر مسار التحويل"
+          },
+          {
+            "location": "النزهة / أبحر",
+            "members": 4,
+            "name": "فرقة السيفتي (Safety)",
+            "task": "تركيب سيفتي قبل التنفيذ (إنارة وحواجز خرسانية ولوحات) وإزالة السيفتي بعد انتهاء المواقع"
+          },
+          {
+            "location": "السلامة",
+            "members": 7,
+            "name": "فرقة الدك أ",
+            "task": "دفن ودك على طبقات قبل الأسفلت"
+          },
+          {
+            "location": "البوادي",
+            "members": 8,
+            "name": "فرقة الأسفلت أ",
+            "task": "إعادة سفلتة حول الكابينة"
+          }
+        ],
+        "equipment": [
+          {
+            "count": 3,
+            "location": "الصفا / النزهة / المروة",
+            "name": "حفار كاتربيلر 320",
+            "status": "يعمل"
+          },
+          {
+            "count": 2,
+            "location": "أبحر الجنوبية / البوادي",
+            "name": "شيول",
+            "status": "يعمل"
+          },
+          {
+            "count": 1,
+            "location": "البوادي — تركيب كابينة",
+            "name": "رافعة 25 طن",
+            "status": "يعمل"
+          },
+          {
+            "count": 2,
+            "location": "المروة",
+            "name": "مضخة شفط مياه",
+            "status": "يعمل"
+          },
+          {
+            "count": 4,
+            "location": "مواقع الطوارئ",
+            "name": "مولد كهرباء",
+            "status": "يعمل"
+          },
+          {
+            "count": 1,
+            "location": "الورشة — صيانة دورية",
+            "name": "حفار صغير",
+            "status": "صيانة"
+          }
+        ],
+        "id": "daily-1",
+        "siteWork": [
+          {
+            "done": "سحب 320 متر كابل 240مم وتركيب وصلتين",
+            "projectId": "P-101"
+          },
+          {
+            "done": "حفر 140 مترًا وتجهيز مسار بديل جزئي",
+            "projectId": "P-102"
+          },
+          {
+            "done": "تركيب العداد السابع وتوصيله واختباره",
+            "projectId": "P-103"
+          },
+          {
+            "done": "تركيب 60 متر كابل جديد من أقرب كابينة",
+            "projectId": "P-105"
+          },
+          {
+            "done": "تحديد موقع القطع وبدء الحفر حوله",
+            "projectId": "P-107"
+          },
+          {
+            "done": "إعادة الأسفلت حول الكابينة الجديدة",
+            "projectId": "P-108"
+          },
+          {
+            "done": "تركيب العداد الخامس وتخريد القديم",
+            "projectId": "P-112"
+          },
+          {
+            "done": "اختبار حمايات خطين وتسجيل القراءات",
+            "projectId": "P-115"
+          },
+          {
+            "done": "برمجة وحدة قياس المحطة الثامنة وربطها بالمراقبة",
+            "projectId": "P-116"
+          },
+          {
+            "done": "سحب 240 متر كابل داخل المجمع",
+            "projectId": "P-117"
+          },
+          {
+            "done": "حفر 110 أمتار من مسار التحويل",
+            "projectId": "P-118"
+          },
+          {
+            "done": "شفط المياه واستئناف الدفن والدك",
+            "projectId": "P-113"
+          }
+        ]
+      },
+      "id": "daily-1",
+      "kind": "daily"
+    },
+    {
+      "data": {
+        "dept": "projects",
+        "done": "سحب 1,900 متر كابل بالصفا وبدء حفرية النزهة وكشفية أبحر",
+        "id": "W-projects",
+        "next": "استكمال كابل الصفا وحل اعتراض النزهة ومتابعة تصاريح أبحر"
+      },
+      "id": "W-projects",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "connections",
+        "done": "تركيب 11 عدادًا وإغلاق توصيلة الشرفية حتى المستخلص",
+        "id": "W-connections",
+        "next": "إنهاء عداد الروضة الأخير وكشفية تقوية كابينة الزهراء"
+      },
+      "id": "W-connections",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "emergency",
+        "done": "إغلاق 3 أعطال كابلات وعداد محروق مع التخريد",
+        "id": "W-emergency",
+        "next": "إنهاء إصلاح الفيصلية ودفن حفرية المروة"
+      },
+      "id": "W-emergency",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "maintenance",
+        "done": "استبدال كابينة البوادي و5 عدادات بالحمدانية",
+        "id": "W-maintenance",
+        "next": "تركيب العداد الأخير وبدء صيانة محطة العزيزية بعد التصريح"
+      },
+      "id": "W-maintenance",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "permits",
+        "done": "إصدار 6 تصاريح حفر وتجديد تصريحين",
+        "id": "W-permits",
+        "next": "متابعة تصريح إغلاق العزيزية وتصاريح الطريق الساحلي"
+      },
+      "id": "W-permits",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "safety",
+        "done": "تركيب سيفتي (إنارة وحواجز خرسانية ولوحات) في 4 مواقع وإزالة سيفتي موقعين انتهيا وتفتيش يومي",
+        "id": "W-safety",
+        "next": "تأمين مسار النزهة البديل وإزالة سيفتي الروضة بعد التوصيل"
+      },
+      "id": "W-safety",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "claims",
+        "done": "تقديم 4 مستخلصات واعتماد 3",
+        "id": "W-claims",
+        "next": "متابعة اعتماد C-505 وC-511 وتجهيز مستخلصات الأسبوع"
+      },
+      "id": "W-claims",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "finance",
+        "done": "صرف 3 مستخلصات بقيمة 2.41 مليون",
+        "id": "W-finance",
+        "next": "صرف غير المصروف الأقدم وتسوية خصم C-512"
+      },
+      "id": "W-finance",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "stations",
+        "done": "اختبار حمايات 11 مهمة بمحطة الرويس وتركيب وحدات قياس بـ8 محطات صغيرة",
+        "id": "W-stations",
+        "next": "اعتماد الفصل المجدول وإنهاء محطة النسيم الأخيرة وبرمجة المراقبة"
+      },
+      "id": "W-stations",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "special",
+        "done": "تركيب 900 متر كابل بمجمع الحمراء وبدء حفرية تحويل الشاطئ",
+        "id": "W-special",
+        "next": "اعتماد مسار التحويل واستكمال كبائن المجمع التجاري"
+      },
+      "id": "W-special",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "warehouse",
+        "done": "استلام 14 صنف مواد من شركة الكهرباء وصرف مواد 9 معاملات للفرق",
+        "id": "W-warehouse",
+        "next": "صرف مواد أبحر والحمراء ومتابعة نقص كابل 240مم وعدادات الحمدانية"
+      },
+      "id": "W-warehouse",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "hr",
+        "done": "اعتماد رواتب الشهر وتجديد 3 إقامات وجدولة إجازات الفرق",
+        "id": "W-hr",
+        "next": "متابعة انتهاءات العقود وتوزيع الفرق على المواقع الجديدة"
+      },
+      "id": "W-hr",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "workshop",
+        "done": "صيانة حفار صغير وسداد مخالفتين ومتابعة استهلاك الديزل",
+        "id": "W-workshop",
+        "next": "فحص سيارتين قبل انتهاء الاستمارة وتجهيز معدات أبحر"
+      },
+      "id": "W-workshop",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "exec",
+        "done": "مراجعة عوائق التصاريح واعتماد شراء كابل عاجل",
+        "id": "W-exec",
+        "next": "اجتماع حي النزهة ومراجعة سيولة المستخلصات"
+      },
+      "id": "W-exec",
+      "kind": "weekly"
+    },
+    {
+      "data": {
+        "dept": "exec",
+        "id": "U-0",
+        "name": "صاحب الشركة",
+        "perms": {
+          "add": true,
+          "approve": true,
+          "edit": true,
+          "view": true
+        },
+        "role": "owner"
+      },
+      "id": "U-0",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "exec",
+        "id": "U-18",
+        "name": "أ. منى العتيبي",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "oversight"
+      },
+      "id": "U-18",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "exec",
+        "id": "U-1",
+        "name": "م. عبدالله السبيعي",
+        "perms": {
+          "add": true,
+          "approve": true,
+          "edit": true,
+          "view": true
+        },
+        "role": "exec"
+      },
+      "id": "U-1",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "projects",
+        "id": "U-2",
+        "name": "م. خالد العمري",
+        "perms": {
+          "add": true,
+          "approve": true,
+          "edit": true,
+          "view": true
+        },
+        "role": "manager"
+      },
+      "id": "U-2",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "connections",
+        "id": "U-3",
+        "name": "أ. سامي الحربي",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "manager"
+      },
+      "id": "U-3",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "emergency",
+        "id": "U-4",
+        "name": "أ. ماجد الشهري",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "manager"
+      },
+      "id": "U-4",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "maintenance",
+        "id": "U-5",
+        "name": "م. رامي القحطاني",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "manager"
+      },
+      "id": "U-5",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "claims",
+        "id": "U-6",
+        "name": "أ. سعيد أحمد",
+        "perms": {
+          "add": true,
+          "approve": true,
+          "edit": true,
+          "view": true
+        },
+        "role": "dept"
+      },
+      "id": "U-6",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "finance",
+        "id": "U-7",
+        "name": "أ. فهد الدوسري",
+        "perms": {
+          "add": true,
+          "approve": true,
+          "edit": true,
+          "view": true
+        },
+        "role": "dept"
+      },
+      "id": "U-7",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "permits",
+        "id": "U-8",
+        "name": "أ. ناصر الغامدي",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": false,
+          "view": true
+        },
+        "role": "dept"
+      },
+      "id": "U-8",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "safety",
+        "id": "U-9",
+        "name": "م. وليد حسن",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "dept"
+      },
+      "id": "U-9",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "stations",
+        "id": "U-11",
+        "name": "م. عمر فاروق",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "manager"
+      },
+      "id": "U-11",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "special",
+        "id": "U-12",
+        "name": "م. دينا الشريف",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "manager"
+      },
+      "id": "U-12",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "warehouse",
+        "id": "U-13",
+        "name": "أ. حسن البلوشي",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "manager"
+      },
+      "id": "U-13",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "hr",
+        "id": "U-14",
+        "name": "أ. ريم العنزي",
+        "perms": {
+          "add": true,
+          "approve": true,
+          "edit": true,
+          "view": true
+        },
+        "role": "manager"
+      },
+      "id": "U-14",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "workshop",
+        "id": "U-15",
+        "name": "أ. يوسف إبراهيم",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "manager"
+      },
+      "id": "U-15",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "admin": "إدارة الطوارئ والصيانة",
+        "adminDepts": [
+          "emergency",
+          "maintenance"
+        ],
+        "dept": "emergency",
+        "id": "U-16",
+        "name": "م. طارق الحربي",
+        "perms": {
+          "add": true,
+          "approve": true,
+          "edit": true,
+          "view": true
+        },
+        "role": "admin"
+      },
+      "id": "U-16",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "admin": "إدارة الإنشاءات والمشاريع",
+        "adminDepts": [
+          "connections",
+          "projects"
+        ],
+        "dept": "projects",
+        "id": "U-17",
+        "name": "م. هاني الشريف",
+        "perms": {
+          "add": true,
+          "approve": true,
+          "edit": true,
+          "view": true
+        },
+        "role": "admin"
+      },
+      "id": "U-17",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "projects",
+        "id": "U-10",
+        "name": "مشرف موقع — فرقة أ",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": false,
+          "view": true
+        },
+        "role": "user"
+      },
+      "id": "U-10",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "blobKey": null,
+        "caption": "سحب كابل 240مم داخل الحفرية — الصفا",
+        "id": "PH-1",
+        "offset": 0,
+        "projectId": "P-101"
+      },
+      "id": "PH-1",
+      "kind": "photo"
+    },
+    {
+      "data": {
+        "blobKey": null,
+        "caption": "الخرصانات واللوحات الإرشادية — النزهة",
+        "id": "PH-2",
+        "offset": 0,
+        "projectId": "P-102"
+      },
+      "id": "PH-2",
+      "kind": "photo"
+    },
+    {
+      "data": {
+        "blobKey": null,
+        "caption": "تركيب العدادات بالكابينة — الروضة",
+        "id": "PH-3",
+        "offset": -1,
+        "projectId": "P-103"
+      },
+      "id": "PH-3",
+      "kind": "photo"
+    },
+    {
+      "data": {
+        "blobKey": null,
+        "caption": "حفرية إصلاح الكابل المضروب — الصفا",
+        "id": "PH-4",
+        "offset": 0,
+        "projectId": "P-105"
+      },
+      "id": "PH-4",
+      "kind": "photo"
+    },
+    {
+      "data": {
+        "blobKey": null,
+        "caption": "الكابينة الجديدة بعد إعادة الأسفلت — البوادي",
+        "id": "PH-5",
+        "offset": -1,
+        "projectId": "P-108"
+      },
+      "id": "PH-5",
+      "kind": "photo"
+    },
+    {
+      "data": {
+        "blobKey": null,
+        "caption": "اختبار حمايات بمحطة التحويل — الرويس",
+        "id": "PH-7",
+        "offset": 0,
+        "projectId": "P-115"
+      },
+      "id": "PH-7",
+      "kind": "photo"
+    },
+    {
+      "data": {
+        "blobKey": null,
+        "caption": "سحب كابلات تغذية المجمع التجاري — الحمراء",
+        "id": "PH-8",
+        "offset": 0,
+        "projectId": "P-117"
+      },
+      "id": "PH-8",
+      "kind": "photo"
+    },
+    {
+      "data": {
+        "blobKey": null,
+        "caption": "شفط المياه من الحفرية — المروة",
+        "id": "PH-6",
+        "offset": 0,
+        "projectId": "P-113"
+      },
+      "id": "PH-6",
+      "kind": "photo"
+    },
+    {
+      "data": {
+        "id": "M-1",
+        "minStock": 2500,
+        "name": "كابل 240مم جهد متوسط",
+        "stock": 1850,
+        "unit": "متر"
+      },
+      "id": "M-1",
+      "kind": "material"
+    },
+    {
+      "data": {
+        "id": "M-2",
+        "minStock": 2000,
+        "name": "كابل 95مم جهد منخفض",
+        "stock": 3200,
+        "unit": "متر"
+      },
+      "id": "M-2",
+      "kind": "material"
+    },
+    {
+      "data": {
+        "id": "M-3",
+        "minStock": 5,
+        "name": "كابينة توزيع",
+        "stock": 7,
+        "unit": "حبة"
+      },
+      "id": "M-3",
+      "kind": "material"
+    },
+    {
+      "data": {
+        "id": "M-4",
+        "minStock": 30,
+        "name": "عداد كهرباء ثلاثي",
+        "stock": 42,
+        "unit": "حبة"
+      },
+      "id": "M-4",
+      "kind": "material"
+    },
+    {
+      "data": {
+        "id": "M-5",
+        "minStock": 20,
+        "name": "محول تيار",
+        "stock": 18,
+        "unit": "حبة"
+      },
+      "id": "M-5",
+      "kind": "material"
+    },
+    {
+      "data": {
+        "id": "M-6",
+        "minStock": 80,
+        "name": "خرصانة سيفتي",
+        "stock": 120,
+        "unit": "حبة"
+      },
+      "id": "M-6",
+      "kind": "material"
+    },
+    {
+      "data": {
+        "id": "M-7",
+        "minStock": 20,
+        "name": "وصلات كابل حرارية",
+        "stock": 26,
+        "unit": "طقم"
+      },
+      "id": "M-7",
+      "kind": "material"
+    },
+    {
+      "data": {
+        "id": "M-8",
+        "minStock": 12,
+        "name": "قاطع محطة",
+        "stock": 9,
+        "unit": "حبة"
+      },
+      "id": "M-8",
+      "kind": "material"
+    },
+    {
+      "data": {
+        "crew": "",
+        "id": "SM-1",
+        "materialId": "M-1",
+        "note": "استلام من شركة الكهرباء — إذن توريد 4412",
+        "offset": -9,
+        "projectId": "",
+        "qty": 2400,
+        "receiver": "مستودع جدة الرئيسي",
+        "type": "in"
+      },
+      "id": "SM-1",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "فرقة أ",
+        "id": "SM-2",
+        "materialId": "M-1",
+        "note": "صرف لتركيب كابل الصفا — مرحلة تركيب الكابل",
+        "offset": -6,
+        "projectId": "P-101",
+        "qty": 900,
+        "receiver": "أ. فهد المطيري",
+        "type": "out"
+      },
+      "id": "SM-2",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "فرقة خاصة 1",
+        "id": "SM-3",
+        "materialId": "M-1",
+        "note": "صرف لمجمع الحمراء (مشروع خاص خارجي)",
+        "offset": -4,
+        "projectId": "P-117",
+        "qty": 650,
+        "receiver": "م. دينا الشريف",
+        "type": "out"
+      },
+      "id": "SM-3",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "",
+        "id": "SM-4",
+        "materialId": "M-4",
+        "note": "استلام عدادات من شركة الكهرباء",
+        "offset": -7,
+        "projectId": "",
+        "qty": 60,
+        "receiver": "مستودع جدة الرئيسي",
+        "type": "in"
+      },
+      "id": "SM-4",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "فرقة ج",
+        "id": "SM-5",
+        "materialId": "M-4",
+        "note": "عدادات توصيلات الروضة",
+        "offset": -5,
+        "projectId": "P-103",
+        "qty": 8,
+        "receiver": "أ. سامي الحربي",
+        "type": "out"
+      },
+      "id": "SM-5",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "فرقة صيانة 1",
+        "id": "SM-6",
+        "materialId": "M-4",
+        "note": "عدادات بديلة للحمدانية — باقي عداد واحد ناقص",
+        "offset": -3,
+        "projectId": "P-112",
+        "qty": 5,
+        "receiver": "م. رامي القحطاني",
+        "type": "out"
+      },
+      "id": "SM-6",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "",
+        "id": "SM-7",
+        "materialId": "M-3",
+        "note": "استلام كبائن من شركة الكهرباء",
+        "offset": -12,
+        "projectId": "",
+        "qty": 10,
+        "receiver": "مستودع جدة الرئيسي",
+        "type": "in"
+      },
+      "id": "SM-7",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "فرقة صيانة 1",
+        "id": "SM-8",
+        "materialId": "M-3",
+        "note": "كابينة بديلة للبوادي",
+        "offset": -8,
+        "projectId": "P-108",
+        "qty": 1,
+        "receiver": "م. رامي القحطاني",
+        "type": "out"
+      },
+      "id": "SM-8",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "فرقة طوارئ 2",
+        "id": "SM-9",
+        "materialId": "M-2",
+        "note": "كابل إصلاح المروة",
+        "offset": -4,
+        "projectId": "P-113",
+        "qty": 220,
+        "receiver": "أ. ماجد الشهري",
+        "type": "out"
+      },
+      "id": "SM-9",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "",
+        "id": "SM-10",
+        "materialId": "M-6",
+        "note": "استلام خرصانات سيفتي",
+        "offset": -10,
+        "projectId": "",
+        "qty": 160,
+        "receiver": "مستودع جدة الرئيسي",
+        "type": "in"
+      },
+      "id": "SM-10",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "فرقة السيفتي",
+        "id": "SM-11",
+        "materialId": "M-6",
+        "note": "خرصانات حدود حفرية النزهة",
+        "offset": -9,
+        "projectId": "P-102",
+        "qty": 40,
+        "receiver": "م. وليد حسن",
+        "type": "out"
+      },
+      "id": "SM-11",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "crew": "فرقة صيانة 2",
+        "id": "SM-12",
+        "materialId": "M-8",
+        "note": "قواطع محطة العزيزية — التنفيذ واقف على التصريح",
+        "offset": -2,
+        "projectId": "P-109",
+        "qty": 4,
+        "receiver": "م. رامي القحطاني",
+        "type": "out"
+      },
+      "id": "SM-12",
+      "kind": "stockmove"
+    },
+    {
+      "data": {
+        "absentDays": 0,
+        "attendance": "حاضر",
+        "crew": "فرقة أ",
+        "dept": "projects",
+        "docExpiryDays": 210,
+        "docs": "عقد ينتهي بعد 210 يوم · إقامة سارية",
+        "id": "E-1",
+        "job": "مدير مشاريع",
+        "name": "م. خالد العمري",
+        "salary": 18500
+      },
+      "id": "E-1",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 0,
+        "attendance": "حاضر",
+        "crew": "فرقة ج",
+        "dept": "connections",
+        "docExpiryDays": 160,
+        "docs": "عقد ينتهي بعد 160 يوم",
+        "id": "E-2",
+        "job": "مدير توصيلات",
+        "name": "أ. سامي الحربي",
+        "salary": 14200
+      },
+      "id": "E-2",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 1,
+        "attendance": "حاضر",
+        "crew": "فرقة طوارئ 1",
+        "dept": "emergency",
+        "docExpiryDays": 24,
+        "docs": "إقامة تنتهي بعد 24 يوم — تجديد قيد التنفيذ",
+        "id": "E-3",
+        "iqamaStatus": "تنتهي بعد 24 يوم — ملف التجديد عند شؤون الموظفين",
+        "job": "مدير طوارئ",
+        "name": "أ. ماجد الشهري",
+        "salary": 14800
+      },
+      "id": "E-3",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 0,
+        "attendance": "إجازة",
+        "crew": "فرقة صيانة 1",
+        "dept": "maintenance",
+        "docExpiryDays": 180,
+        "docs": "إجازة سنوية حتى نهاية الأسبوع",
+        "id": "E-4",
+        "job": "مدير صيانة",
+        "name": "م. رامي القحطاني",
+        "salary": 13900
+      },
+      "id": "E-4",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 0,
+        "attendance": "حاضر",
+        "crew": "فرقة محطات 1",
+        "dept": "stations",
+        "docExpiryDays": 140,
+        "docs": "شهادة سلامة محطات سارية",
+        "id": "E-5",
+        "job": "مدير محطات وبرامج",
+        "name": "م. عمر فاروق",
+        "salary": 16400
+      },
+      "id": "E-5",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 0,
+        "attendance": "حاضر",
+        "crew": "فرقة خاصة 1",
+        "dept": "special",
+        "docExpiryDays": 300,
+        "docs": "عقد ينتهي بعد 300 يوم",
+        "id": "E-6",
+        "job": "مديرة مشاريع خاصة",
+        "name": "م. دينا الشريف",
+        "salary": 17100
+      },
+      "id": "E-6",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 0,
+        "attendance": "حاضر",
+        "crew": "المستودع",
+        "dept": "warehouse",
+        "docExpiryDays": 18,
+        "docs": "إقامة تنتهي بعد 18 يوم — تجديد مطلوب",
+        "id": "E-7",
+        "iqamaStatus": "تنتهي بعد 18 يوم — لسه مش متجددة، بانتظار سداد الرسوم",
+        "job": "أمين مستودع",
+        "name": "أ. حسن البلوشي",
+        "salary": 9800
+      },
+      "id": "E-7",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 0,
+        "attendance": "حاضر",
+        "crew": "المستخلصات",
+        "dept": "claims",
+        "docExpiryDays": 240,
+        "docs": "عقد ينتهي بعد 240 يوم",
+        "id": "E-8",
+        "job": "مسؤول مستخلصات",
+        "name": "أ. سعيد أحمد",
+        "salary": 11500
+      },
+      "id": "E-8",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 2,
+        "attendance": "حاضر",
+        "crew": "المالية",
+        "dept": "finance",
+        "docExpiryDays": 120,
+        "docs": "عقد ينتهي بعد 120 يوم",
+        "id": "E-9",
+        "job": "محاسب مالية",
+        "name": "أ. فهد الدوسري",
+        "salary": 10800
+      },
+      "id": "E-9",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 0,
+        "attendance": "حاضر",
+        "crew": "فرقة السيفتي",
+        "dept": "safety",
+        "docExpiryDays": 35,
+        "docs": "شهادة سيفتي تنتهي بعد 35 يوم",
+        "id": "E-10",
+        "job": "مهندس سيفتي",
+        "name": "م. وليد حسن",
+        "salary": 12600
+      },
+      "id": "E-10",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 3,
+        "attendance": "حاضر",
+        "crew": "فرقة أ",
+        "dept": "projects",
+        "docExpiryDays": 90,
+        "docs": "تأمينات ومستندات مكتملة",
+        "id": "E-11",
+        "iqamaStatus": "سارية",
+        "job": "عمالة تنفيذ",
+        "lateSalaryDays": 12,
+        "lateSalaryReason": "تأخر صرف مستخلصات الإنشاءات",
+        "name": "فني كابلات — فرقة أ (12 فردًا)",
+        "salary": 4200
+      },
+      "id": "E-11",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "absentDays": 1,
+        "attendance": "حاضر",
+        "crew": "فرقة طوارئ 2",
+        "dept": "emergency",
+        "docExpiryDays": 30,
+        "docs": "إقامات 2 تنتهي خلال 30 يوم",
+        "id": "E-12",
+        "iqamaStatus": "إقامتان قربتا تنتهيان — التجديد قيد التنفيذ عند شؤون الموظفين",
+        "job": "عمالة تنفيذ",
+        "lateSalaryDays": 9,
+        "lateSalaryReason": "خصومات مستخلصات الطوارئ قيد التسوية",
+        "name": "عمال حفر — فرقة طوارئ 2 (7 أفراد)",
+        "salary": 3600
+      },
+      "id": "E-12",
+      "kind": "employee"
+    },
+    {
+      "data": {
+        "employee": "أ. ماجد الشهري",
+        "id": "HR-1",
+        "offset": -3,
+        "status": "قيد الاعتماد",
+        "type": "تجديد إقامة"
+      },
+      "id": "HR-1",
+      "kind": "hrrequest"
+    },
+    {
+      "data": {
+        "employee": "م. رامي القحطاني",
+        "id": "HR-2",
+        "offset": -6,
+        "status": "معتمد",
+        "type": "إجازة سنوية 10 أيام"
+      },
+      "id": "HR-2",
+      "kind": "hrrequest"
+    },
+    {
+      "data": {
+        "employee": "فني كابلات — فرقة أ",
+        "id": "HR-3",
+        "offset": -1,
+        "status": "قيد الاعتماد",
+        "type": "عمل إضافي طوارئ"
+      },
+      "id": "HR-3",
+      "kind": "hrrequest"
+    },
+    {
+      "data": {
+        "employee": "أ. حسن البلوشي",
+        "id": "HR-4",
+        "offset": 0,
+        "status": "جديد",
+        "type": "تجديد إقامة"
+      },
+      "id": "HR-4",
+      "kind": "hrrequest"
+    },
+    {
+      "data": {
+        "employee": "م. وليد حسن",
+        "id": "HR-5",
+        "offset": -2,
+        "status": "قيد الاعتماد",
+        "type": "دورة تجديد شهادة سيفتي"
+      },
+      "id": "HR-5",
+      "kind": "hrrequest"
+    },
+    {
+      "data": {
+        "dieselMonth": 1240,
+        "docExpiryDays": 140,
+        "docs": "استمارة/تأمين سارية · فحص بعد 140 يوم",
+        "id": "V-1",
+        "name": "حفار كاتربيلر 320",
+        "status": "يعمل — الصفا",
+        "type": "معدة ثقيلة"
+      },
+      "id": "V-1",
+      "kind": "vehicle"
+    },
+    {
+      "data": {
+        "dieselMonth": 860,
+        "docExpiryDays": 21,
+        "docs": "فحص بعد 21 يوم",
+        "id": "V-2",
+        "name": "حفار صغير",
+        "status": "الورشة — صيانة دورية",
+        "type": "معدة ثقيلة"
+      },
+      "id": "V-2",
+      "kind": "vehicle"
+    },
+    {
+      "data": {
+        "dieselMonth": 980,
+        "docExpiryDays": 200,
+        "docs": "سارية",
+        "id": "V-3",
+        "name": "شيول",
+        "status": "يعمل — أبحر الجنوبية",
+        "type": "معدة ثقيلة"
+      },
+      "id": "V-3",
+      "kind": "vehicle"
+    },
+    {
+      "data": {
+        "dieselMonth": 640,
+        "docExpiryDays": 28,
+        "docs": "تأمين ينتهي بعد 28 يوم",
+        "id": "V-4",
+        "name": "رافعة 25 طن",
+        "status": "يعمل — البوادي",
+        "type": "معدة ثقيلة"
+      },
+      "id": "V-4",
+      "kind": "vehicle"
+    },
+    {
+      "data": {
+        "dieselMonth": 420,
+        "docExpiryDays": 16,
+        "docs": "استمارة تنتهي بعد 16 يوم",
+        "id": "V-5",
+        "name": "سيارة فرقة طوارئ 1 (بيك أب)",
+        "status": "طالعة — الفيصلية",
+        "type": "سيارة"
+      },
+      "id": "V-5",
+      "kind": "vehicle"
+    },
+    {
+      "data": {
+        "dieselMonth": 510,
+        "docExpiryDays": 180,
+        "docs": "سارية",
+        "id": "V-6",
+        "name": "سيارة فرقة أ (دينا)",
+        "status": "طالعة — الصفا",
+        "type": "سيارة"
+      },
+      "id": "V-6",
+      "kind": "vehicle"
+    },
+    {
+      "data": {
+        "dieselMonth": 380,
+        "docExpiryDays": 45,
+        "docs": "فحص بعد 45 يوم",
+        "id": "V-7",
+        "name": "سيارة مستودع (نقل مواد)",
+        "status": "المستودع",
+        "type": "سيارة"
+      },
+      "id": "V-7",
+      "kind": "vehicle"
+    },
+    {
+      "data": {
+        "dieselMonth": 300,
+        "docExpiryDays": 365,
+        "docs": "—",
+        "id": "V-8",
+        "name": "مولد كهرباء متنقل",
+        "status": "يعمل — المروة",
+        "type": "معدة"
+      },
+      "id": "V-8",
+      "kind": "vehicle"
+    },
+    {
+      "data": {
+        "destination": "الفيصلية — إصلاح كابل مقطوع",
+        "driver": "أ. ماجد الشهري",
+        "id": "VM-1",
+        "offset": 0,
+        "projectId": "P-107",
+        "times": "خرجت 07:10 · لم ترجع بعد",
+        "vehicleId": "V-5"
+      },
+      "id": "VM-1",
+      "kind": "vehiclemove"
+    },
+    {
+      "data": {
+        "destination": "الصفا — سحب كابل",
+        "driver": "فرقة أ",
+        "id": "VM-2",
+        "offset": 0,
+        "projectId": "P-101",
+        "times": "خرجت 06:45 · لم ترجع بعد",
+        "vehicleId": "V-6"
+      },
+      "id": "VM-2",
+      "kind": "vehiclemove"
+    },
+    {
+      "data": {
+        "destination": "المستودع ← الروضة توصيل عدادات",
+        "driver": "أ. حسن البلوشي",
+        "id": "VM-3",
+        "offset": 0,
+        "projectId": "P-103",
+        "times": "خرجت 08:00 · رجعت 10:30",
+        "vehicleId": "V-7"
+      },
+      "id": "VM-3",
+      "kind": "vehiclemove"
+    },
+    {
+      "data": {
+        "destination": "الصفا — حفر وتركيب",
+        "driver": "فرقة أ",
+        "id": "VM-4",
+        "offset": -6,
+        "projectId": "P-101",
+        "times": "بالموقع منذ 6 أيام",
+        "vehicleId": "V-1"
+      },
+      "id": "VM-4",
+      "kind": "vehiclemove"
+    },
+    {
+      "data": {
+        "destination": "البوادي — تركيب كابينة",
+        "driver": "فرقة صيانة 1",
+        "id": "VM-5",
+        "offset": -1,
+        "projectId": "P-108",
+        "times": "خرجت أمس · رجعت 16:00",
+        "vehicleId": "V-4"
+      },
+      "id": "VM-5",
+      "kind": "vehiclemove"
+    },
+    {
+      "data": {
+        "amount": 300,
+        "id": "FN-1",
+        "offset": -4,
+        "responsible": "سائق فرقة طوارئ 1",
+        "status": "غير مسددة",
+        "title": "سرعة — طريق الملك فهد",
+        "vehicleId": "V-5"
+      },
+      "id": "FN-1",
+      "kind": "fine"
+    },
+    {
+      "data": {
+        "amount": 150,
+        "id": "FN-2",
+        "offset": -11,
+        "responsible": "الشركة",
+        "status": "مسددة",
+        "title": "وقوف خاطئ قرب حفرية الصفا",
+        "vehicleId": "V-6"
+      },
+      "id": "FN-2",
+      "kind": "fine"
+    },
+    {
+      "data": {
+        "amount": 500,
+        "id": "FN-3",
+        "offset": -2,
+        "responsible": "قيد التحقيق",
+        "status": "غير مسددة",
+        "title": "حمولة زائدة — نقل مواد",
+        "vehicleId": "V-7"
+      },
+      "id": "FN-3",
+      "kind": "fine"
+    },
+    {
+      "data": {
+        "cost": 4200,
+        "id": "RP-1",
+        "status": "قيد التنفيذ بالورشة",
+        "title": "صيانة دورية وتغيير فلاتر وزيوت",
+        "vehicleId": "V-2"
+      },
+      "id": "RP-1",
+      "kind": "repair"
+    },
+    {
+      "data": {
+        "cost": 2600,
+        "id": "RP-2",
+        "status": "تم — رجعت للخدمة",
+        "title": "إصلاح فرامل وإطارات",
+        "vehicleId": "V-5"
+      },
+      "id": "RP-2",
+      "kind": "repair"
+    },
+    {
+      "data": {
+        "cost": 7800,
+        "id": "RP-3",
+        "status": "تم — تكلفة على مشروع الصفا",
+        "title": "استبدال خراطيم هيدروليك",
+        "vehicleId": "V-1"
+      },
+      "id": "RP-3",
+      "kind": "repair"
+    },
+    {
+      "data": {
+        "dept": "projects",
+        "id": "U-19",
+        "name": "م. أحمد الشمري",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "engineer"
+      },
+      "id": "U-19",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "projects",
+        "id": "U-20",
+        "name": "أ. محمود عبد الرحمن",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": false,
+          "view": true
+        },
+        "role": "supervisor"
+      },
+      "id": "U-20",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "connections",
+        "id": "U-21",
+        "name": "أ. ياسر النجار",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": false,
+          "view": true
+        },
+        "role": "supervisor"
+      },
+      "id": "U-21",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "emergency",
+        "id": "U-22",
+        "name": "أ. وليد رمضان",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": false,
+          "view": true
+        },
+        "role": "supervisor"
+      },
+      "id": "U-22",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "connections",
+        "id": "U-23",
+        "name": "م. محمد رضوان",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "engineer"
+      },
+      "id": "U-23",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "dept": "emergency",
+        "id": "U-24",
+        "name": "م. إسلام فاروق",
+        "perms": {
+          "add": true,
+          "approve": false,
+          "edit": true,
+          "view": true
+        },
+        "role": "engineer"
+      },
+      "id": "U-24",
+      "kind": "user"
+    },
+    {
+      "data": {
+        "crews": [
+          {
+            "lead": "أ. كريم عوض",
+            "members": 9,
+            "name": "فرقة حفر — مؤسسة الأفق للمقاولات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. كريم عوض",
+            "members": 11,
+            "name": "فرقة تمديد كابلات — مؤسسة الأفق للمقاولات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. كريم عوض",
+            "members": 3,
+            "name": "فرقة السيفتي (Safety) — مؤسسة الأفق للمقاولات",
+            "type": "سيفتي"
+          }
+        ],
+        "id": "SC-1",
+        "manager": "م. سامح النجار",
+        "manualRating": 4,
+        "name": "مؤسسة الأفق للمقاولات",
+        "specialty": "حفر وتمديد كابلات جهد متوسط",
+        "supervisor": "أ. كريم عوض"
+      },
+      "id": "SC-1",
+      "kind": "subcontractor"
+    },
+    {
+      "data": {
+        "crews": [
+          {
+            "lead": "أ. حسام الدين علي",
+            "members": 9,
+            "name": "فرقة حفر — شركة رواد الحفر والتركيب",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. حسام الدين علي",
+            "members": 11,
+            "name": "فرقة تمديد كابلات — شركة رواد الحفر والتركيب",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. حسام الدين علي",
+            "members": 3,
+            "name": "فرقة السيفتي (Safety) — شركة رواد الحفر والتركيب",
+            "type": "سيفتي"
+          }
+        ],
+        "id": "SC-2",
+        "manager": "م. وليد الشريف",
+        "manualRating": 3,
+        "name": "شركة رواد الحفر والتركيب",
+        "specialty": "طوارئ وإصلاح كابلات",
+        "supervisor": "أ. حسام الدين علي"
+      },
+      "id": "SC-2",
+      "kind": "subcontractor"
+    },
+    {
+      "data": {
+        "crews": [
+          {
+            "lead": "أ. يوسف حمدي",
+            "members": 9,
+            "name": "فرقة حفر — مؤسسة النور للتوصيلات",
+            "type": "حفر"
+          },
+          {
+            "lead": "أ. يوسف حمدي",
+            "members": 11,
+            "name": "فرقة تمديد كابلات — مؤسسة النور للتوصيلات",
+            "type": "تمديد كابلات"
+          },
+          {
+            "lead": "أ. يوسف حمدي",
+            "members": 3,
+            "name": "فرقة السيفتي (Safety) — مؤسسة النور للتوصيلات",
+            "type": "سيفتي"
+          }
+        ],
+        "id": "SC-3",
+        "manager": "أ. منى فاروق",
+        "manualRating": 5,
+        "name": "مؤسسة النور للتوصيلات",
+        "specialty": "توصيلات وعدادات وكبائن",
+        "supervisor": "أ. يوسف حمدي"
+      },
+      "id": "SC-3",
+      "kind": "subcontractor"
+    },
+    {
+      "data": {
+        "assignedOffset": -38,
+        "dept": "projects",
+        "id": "SA-1",
+        "projectId": "P-102",
+        "status": "قيد التنفيذ",
+        "subcontractorId": "SC-1",
+        "value": 2400000
+      },
+      "id": "SA-1",
+      "kind": "subassignment"
+    },
+    {
+      "data": {
+        "assignedOffset": -30,
+        "dept": "projects",
+        "id": "SA-2",
+        "projectId": "P-111",
+        "status": "قيد التنفيذ",
+        "subcontractorId": "SC-1",
+        "value": 4900000
+      },
+      "id": "SA-2",
+      "kind": "subassignment"
+    },
+    {
+      "data": {
+        "assignedOffset": -4,
+        "dept": "emergency",
+        "id": "SA-3",
+        "projectId": "P-107",
+        "status": "قيد التنفيذ",
+        "subcontractorId": "SC-2",
+        "value": 52000
+      },
+      "id": "SA-3",
+      "kind": "subassignment"
+    },
+    {
+      "data": {
+        "assignedOffset": -5,
+        "dept": "emergency",
+        "id": "SA-4",
+        "projectId": "P-113",
+        "status": "قيد التنفيذ",
+        "subcontractorId": "SC-2",
+        "value": 38000
+      },
+      "id": "SA-4",
+      "kind": "subassignment"
+    },
+    {
+      "data": {
+        "assignedOffset": -18,
+        "dept": "connections",
+        "id": "SA-5",
+        "projectId": "P-103",
+        "status": "قيد التنفيذ",
+        "subcontractorId": "SC-3",
+        "value": 118000
+      },
+      "id": "SA-5",
+      "kind": "subassignment"
+    },
+    {
+      "data": {
+        "assignedOffset": -20,
+        "dept": "connections",
+        "id": "SA-6",
+        "projectId": "P-110",
+        "status": "قيد التنفيذ",
+        "subcontractorId": "SC-3",
+        "value": 26000
+      },
+      "id": "SA-6",
+      "kind": "subassignment"
+    },
+    {
+      "data": {
+        "amount": 760000,
+        "approved": 720000,
+        "dept": "projects",
+        "id": "SCC-1",
+        "paid": 720000,
+        "projectId": "P-102",
+        "status": "مصروف",
+        "subcontractorId": "SC-1",
+        "submittedOffset": -16,
+        "waitingOn": ""
+      },
+      "id": "SCC-1",
+      "kind": "subclaim"
+    },
+    {
+      "data": {
+        "amount": 980000,
+        "approved": 940000,
+        "dept": "projects",
+        "id": "SCC-2",
+        "paid": 0,
+        "projectId": "P-111",
+        "status": "غير مصروف",
+        "subcontractorId": "SC-1",
+        "submittedOffset": -6,
+        "waitingOn": "المالية — مراجعة كميات الحفر"
+      },
+      "id": "SCC-2",
+      "kind": "subclaim"
+    },
+    {
+      "data": {
+        "amount": 21400,
+        "approved": 21400,
+        "dept": "emergency",
+        "id": "SCC-3",
+        "paid": 0,
+        "projectId": "P-113",
+        "status": "غير مصروف",
+        "subcontractorId": "SC-2",
+        "submittedOffset": -3,
+        "waitingOn": "اعتماد مدير الطوارئ"
+      },
+      "id": "SCC-3",
+      "kind": "subclaim"
+    },
+    {
+      "data": {
+        "amount": 84000,
+        "approved": 84000,
+        "dept": "connections",
+        "id": "SCC-4",
+        "paid": 84000,
+        "projectId": "P-103",
+        "status": "مصروف",
+        "subcontractorId": "SC-3",
+        "submittedOffset": -9,
+        "waitingOn": ""
+      },
+      "id": "SCC-4",
+      "kind": "subclaim"
+    },
+    {
+      "data": {
+        "amount": 23400,
+        "approved": 0,
+        "dept": "connections",
+        "id": "SCC-5",
+        "paid": 0,
+        "projectId": "P-110",
+        "status": "مقدم",
+        "subcontractorId": "SC-3",
+        "submittedOffset": -2,
+        "waitingOn": "مراجعة الكميات عند المستخلصات"
+      },
+      "id": "SCC-5",
+      "kind": "subclaim"
+    },
+    {
+      "data": {
+        "amount": 720000,
+        "dept": "projects",
+        "id": "SP-1",
+        "note": "دفعة مستخلص SCC-1",
+        "offset": -14,
+        "projectId": "P-102",
+        "subcontractorId": "SC-1",
+        "type": "دفعة"
+      },
+      "id": "SP-1",
+      "kind": "subpayment"
+    },
+    {
+      "data": {
+        "amount": 300000,
+        "dept": "projects",
+        "id": "SP-2",
+        "note": "سلفة تشغيل لمعدات الحفر — تُخصم من المستخلصات",
+        "offset": -25,
+        "projectId": "P-111",
+        "subcontractorId": "SC-1",
+        "type": "سلفة"
+      },
+      "id": "SP-2",
+      "kind": "subpayment"
+    },
+    {
+      "data": {
+        "amount": 36000,
+        "dept": "projects",
+        "id": "SP-3",
+        "note": "محتجز ضمان 5% من مستخلص SCC-1",
+        "offset": -14,
+        "projectId": "P-102",
+        "subcontractorId": "SC-1",
+        "type": "محتجز"
+      },
+      "id": "SP-3",
+      "kind": "subpayment"
+    },
+    {
+      "data": {
+        "amount": 15000,
+        "dept": "projects",
+        "id": "SP-4",
+        "note": "غرامة تأخير توريد فرقة الحفر",
+        "offset": -7,
+        "projectId": "P-102",
+        "subcontractorId": "SC-1",
+        "type": "غرامة"
+      },
+      "id": "SP-4",
+      "kind": "subpayment"
+    },
+    {
+      "data": {
+        "amount": 18000,
+        "dept": "emergency",
+        "id": "SP-5",
+        "note": "دفعة تحت حساب إصلاح الفيصلية",
+        "offset": -2,
+        "projectId": "P-107",
+        "subcontractorId": "SC-2",
+        "type": "دفعة"
+      },
+      "id": "SP-5",
+      "kind": "subpayment"
+    },
+    {
+      "data": {
+        "amount": 2400,
+        "dept": "emergency",
+        "id": "SP-6",
+        "note": "خصم إعادة أسفلت من حساب المقاول",
+        "offset": -1,
+        "projectId": "P-113",
+        "subcontractorId": "SC-2",
+        "type": "خصم"
+      },
+      "id": "SP-6",
+      "kind": "subpayment"
+    },
+    {
+      "data": {
+        "amount": 84000,
+        "dept": "connections",
+        "id": "SP-7",
+        "note": "دفعة مستخلص SCC-4",
+        "offset": -8,
+        "projectId": "P-103",
+        "subcontractorId": "SC-3",
+        "type": "دفعة"
+      },
+      "id": "SP-7",
+      "kind": "subpayment"
+    },
+    {
+      "data": {
+        "amount": 4200,
+        "dept": "connections",
+        "id": "SP-8",
+        "note": "محتجز ضمان 5% من مستخلص SCC-4",
+        "offset": -8,
+        "projectId": "P-103",
+        "subcontractorId": "SC-3",
+        "type": "محتجز"
+      },
+      "id": "SP-8",
+      "kind": "subpayment"
+    },
+    {
+      "data": {
+        "closedOffset": null,
+        "dept": "projects",
+        "deptSay": "المقاول وعد بفرقة إضافية من بكرة",
+        "execComment": "متابعة يومية من إدارة المتابعة والرقابة",
+        "history": [
+          {
+            "offset": -6,
+            "text": "ظهر العائق عند تأخر الحفر عن الخطة"
+          },
+          {
+            "offset": -4,
+            "text": "رد مقاول الباطن بموعد الفرقة الإضافية"
+          }
+        ],
+        "id": "O-SUB1",
+        "openedOffset": -6,
+        "ownerDept": "subcontractors",
+        "ownerReply": "م. سامح النجار (مدير مشروع المقاول): الفرقة الإضافية تصل خلال يومين",
+        "projectId": "P-102",
+        "status": "مفتوح",
+        "subcontractorId": "SC-1",
+        "title": "تأخر فرقة حفر مقاول الباطن (الأفق) عن مسار النزهة"
+      },
+      "id": "O-SUB1",
+      "kind": "obstacle"
+    },
+    {
+      "data": {
+        "dept": "subcontractors",
+        "done": "الأفق أكمل 720 ألف مستخلصات بالنزهة، ورواد الحفر شغالة بالفيصلية والمروة، والنور سلّمت عدادات الروضة",
+        "id": "W-subcontractors",
+        "next": "صرف مستخلص الأفق غير المصروف ومتابعة فرقته الإضافية وإنهاء توصيلة الشرفية"
+      },
+      "id": "W-subcontractors",
+      "kind": "weekly"
+    }
+  ],
+  "photoUrls": {}
+}
+;let all=DB.items;let client=null,authUser=null;const SB_URL="https://dvfapmrajelvarwgnxzy.supabase.co",SB_KEY="sb_publishable_MtesKOYtS1wzgz8Il2X4fg_jbfg_dhN";const kind=k=>all.filter(x=>x.kind===k).map(x=>x.data),P=kind('project');let page='home',q='',filter='all';const pages=[['home','لوحة صاحب الشركة','⌂'],['projects','المشاريع والمعاملات','▦'],['claims','المستخلصات','▤'],['obstacles','العوائق والمتابعة','⚑'],['daily','التقرير اليومي','◷'],['weekly','التقارير الأسبوعية','▧'],['people','شؤون الموظفين','♙'],['fleet','الورشة والمركبات','◇'],['stock','المستودع','▣'],['subs','مقاولو الباطن','⌘'],['risks','المخاطر','△'],['backup','النسخ الاحتياطي','↻']];const dn=d=>({projects:'المشاريع',connections:'التوصيلات',emergency:'الطوارئ',maintenance:'الصيانة',stations:'المحطات',special:'المشاريع الخاصة'}[d]||d||'—'),m=n=>new Intl.NumberFormat('ar-SA').format(n||0)+' ر.س',esc=s=>String(s??'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),proj=id=>P.find(p=>p.id===id)||{},badge=s=>'<span class="badge '+(/غير مصروف|مفتوح/.test(s||'')?'red':/مقدم|انتظار/.test(s||'')?'amber':'')+'">'+esc(s)+'</span>',go=p=>{page=p;q='';filter='all';draw()},pct=n=>'<div class="progress"><div class="track"><div class="fill '+(n<50?'warn':'')+'" style="width:'+n+'%"></div></div>'+n+'%</div>',head=(t,s='',a='')=>'<div class="head"><div><h1>'+t+'</h1><div class="muted">'+s+'</div></div>'+a+'</div>',metric=(a,b,c='',color='')=>'<div class="card"><label>'+a+'</label><strong style="color:'+color+'">'+b+'</strong><div class="muted">'+c+'</div></div>',table=(h,r)=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r+'</tbody></table></div>';
+function draw(){if(!authUser){loginPage();return}document.getElementById('menu').innerHTML=pages.map(x=>'<button class="'+(page===x[0]?'on':'')+'" data-icon="'+x[2]+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>').join('');document.getElementById('topTitle').textContent=pages.find(x=>x[0]===page)[1];let f={home,projects:projectsPage,claims:claimsPage,obstacles:obstaclesPage,daily,weekly,people,fleet,stock,subs,risks,backup};document.getElementById('view').innerHTML=f[page]();document.querySelectorAll('#search').forEach(e=>e.oninput=()=>{q=e.value;refreshRows()});document.querySelectorAll('#dept').forEach(e=>e.onchange=()=>{filter=e.value;draw()})}
+function selector(){return '<div class="filters"><input id="search" placeholder="بحث بالاسم أو الرقم..." value="'+esc(q)+'"><select id="dept"><option value="all">كل الأقسام</option>'+[...new Set(P.map(x=>x.dept))].map(d=>'<option value="'+d+'" '+(filter===d?'selected':'')+'>'+dn(d)+'</option>').join('')+'</select></div>'}
+function pr(p){return '<tr data-id="'+p.id+'" onclick="detail(\'project\',\''+p.id+'\')"><td>'+p.id+'</td><td><b>'+esc(p.name)+'</b></td><td>'+dn(p.dept)+'</td><td>'+esc(p.district)+'</td><td>'+pct(p.progress)+'</td><td>'+badge(p.status)+'</td><td>'+m(p.value)+'</td><td>'+esc(p.delayReason||'—')+'</td></tr>'}
+function home(){let claims=kind('claim'),obs=kind('obstacle'),un=claims.filter(x=>x.status==='غير مصروف'),amt=un.reduce((s,x)=>s+x.amount-(x.paid||0),0),avg=Math.round(P.reduce((s,x)=>s+x.progress,0)/P.length),depts=[...new Set(P.map(x=>x.dept))];return head('لوحة صاحب الشركة','', '<button class="btn" onclick="exportData(\'projects\')">تصدير المشاريع CSV</button> <button class="btn blue" onclick="go(\'backup\')">نسخة احتياطية</button>')+'<div class="cards">'+metric('المشاريع والمعاملات',P.length,'كل الإدارات')+metric('قيد التنفيذ',P.filter(x=>x.status==='قيد التنفيذ').length,'معاملة نشطة')+metric('متوسط الإنجاز',avg+'%','نسبة فعلية')+metric('مبالغ غير مصروفة',m(amt),un.length+' مستخلص','var(--red)')+'</div><div class="split"><div class="box"><div class="title">خريطة مواقع المشاريع</div><div class="map"><div class="road"></div><div class="road two"></div>'+P.map((p,i)=>'<span class="pin '+(p.progress<p.plannedProgress?'bad':'')+'" title="'+esc(p.name)+'" onclick="detail(\'project\',\''+p.id+'\')" style="left:'+(5+(i*37%90))+'%;top:'+(8+(i*47%80))+'%"></span>').join('')+'</div><div class="muted">الأزرق: قيد التنفيذ · الأحمر: أقل من المخطط · اضغط العلامة للتفاصيل</div></div><div class="box"><div class="title">متوسط الإنجاز حسب الإدارة</div>'+depts.map(d=>{let ps=P.filter(p=>p.dept===d),n=Math.round(ps.reduce((s,p)=>s+p.progress,0)/ps.length);return '<div class="bar"><span>'+dn(d)+'</span><div class="track"><div class="fill '+(n<50?'warn':'')+'" style="width:'+n+'%"></div></div><b>'+n+'%</b></div>'}).join('')+'</div></div><div class="split"><div class="box"><div class="title">متأخر عن الخطة</div>'+P.filter(p=>p.progress<p.plannedProgress).sort((a,b)=>(b.plannedProgress-b.progress)-(a.plannedProgress-a.progress)).slice(0,5).map(p=>'<div class="alert"><b>'+p.id+' · '+esc(p.name)+'</b><div class="muted">'+p.progress+'% مقابل '+p.plannedProgress+'% · '+esc(p.delayReason)+'</div></div>').join('')+'</div><div class="box"><div class="title">عوائق مفتوحة</div>'+obs.filter(x=>x.status==='مفتوح').slice(0,5).map(x=>'<div class="alert"><b>'+esc(x.title)+'</b><div class="muted">'+x.projectId+' · ينتظر '+dn(x.ownerDept)+'</div></div>').join('')+'</div></div><div class="box tablebox"><div class="tablehead"><b>آخر المشاريع</b><button class="btn" onclick="go(\'projects\')">عرض الكل</button></div>'+table(['الرقم','المشروع','القسم','الموقع','الإنجاز','الحالة','القيمة','سبب التأخير'],P.slice(0,6).map(pr).join(''))+'</div>'}
+function projectsPage(){return head('المشاريع والمعاملات',P.length+' سجل','<button class="btn" onclick="exportData(\'projects\')">تنزيل CSV</button>')+'<div class="box tablebox"><div class="tablehead">'+selector()+'<b id="count">'+P.length+' مشروع</b></div><div id="rows">'+table(['الرقم','المشروع / المعاملة','القسم','الموقع','الإنجاز','الحالة','القيمة','سبب التأخير'],P.map(pr).join(''))+'</div></div>'}
+function clrow(x){return '<tr data-id="'+x.id+'" onclick="detail(\'claim\',\''+x.id+'\')"><td>'+x.id+'</td><td>'+esc(proj(x.projectId).name||x.projectId)+'</td><td>'+dn(x.dept)+'</td><td>'+m(x.amount)+'</td><td>'+m(x.paid)+'</td><td>'+badge(x.status)+'</td><td>'+esc(x.waitingOn||'—')+'</td></tr>'}
+function claimsPage(){let c=kind('claim'),u=c.filter(x=>x.status==='غير مصروف');return head('المستخلصات','التقديم والاعتماد والصرف','<button class="btn" onclick="exportData(\'claims\')">تنزيل CSV</button>')+'<div class="cards">'+metric('عدد المستخلصات',c.length)+metric('مصروف',m(c.reduce((s,x)=>s+(x.paid||0),0)))+metric('غير مصروف',m(u.reduce((s,x)=>s+x.amount-(x.paid||0),0)),'','var(--red)')+metric('مقدم',c.filter(x=>x.status==='مقدم').length)+'</div><div class="box tablebox"><div class="tablehead">'+selector()+'</div><div id="rows">'+table(['الرقم','المشروع','القسم','قيمة المستخلص','المصروف','الحالة','متوقف لدى'],c.map(clrow).join(''))+'</div></div>'}
+function obrow(x){return '<tr data-id="'+x.id+'" onclick="detail(\'obstacle\',\''+x.id+'\')"><td>'+x.id+'</td><td>'+esc(x.title)+'</td><td>'+x.projectId+' · '+esc(proj(x.projectId).district)+'</td><td>'+dn(x.dept)+'</td><td>'+dn(x.ownerDept)+'</td><td>'+badge(x.status)+'</td><td>'+esc(x.ownerReply||x.deptSay||'—')+'</td></tr>'}
+function obstaclesPage(){let o=kind('obstacle');return head('العوائق والمتابعة',o.filter(x=>x.status==='مفتوح').length+' مفتوح · '+o.filter(x=>x.status!=='مفتوح').length+' مغلق','<button class="btn" onclick="exportData(\'obstacles\')">تنزيل CSV</button>')+'<div class="cards">'+metric('العوائق',o.length)+metric('مفتوح',o.filter(x=>x.status==='مفتوح').length,'','var(--red)')+metric('مغلق',o.filter(x=>x.status!=='مفتوح').length)+metric('أطول مدة مفتوح',Math.max(0,...o.filter(x=>x.status==='مفتوح').map(x=>Math.abs(x.openedOffset||0)))+' يوم')+'</div><div class="box tablebox"><div class="tablehead">'+selector()+'</div><div id="rows">'+table(['الرقم','العائق','المشروع / الموقع','القسم','المنتظر منه','الحالة','آخر رد'],o.map(obrow).join(''))+'</div></div>'}
+function refreshRows(){let q0=q.toLowerCase(),isP=page==='projects',k=page==='claims'?'claim':'obstacle',list=(isP?P:kind(k)).filter(x=>(filter==='all'||x.dept===filter)&&JSON.stringify(x).toLowerCase().includes(q0));let rows=isP?list.map(pr):list.map(k==='claim'?clrow:obrow);document.getElementById('rows').innerHTML=table(isP?['الرقم','المشروع / المعاملة','القسم','الموقع','الإنجاز','الحالة','القيمة','سبب التأخير']:k==='claim'?['الرقم','المشروع','القسم','قيمة المستخلص','المصروف','الحالة','متوقف لدى']:['الرقم','العائق','المشروع / الموقع','القسم','المنتظر منه','الحالة','آخر رد'],rows.join(''));let c=document.getElementById('count');if(c)c.textContent=list.length+' مشروع'}
+function daily(){let d=kind('daily')[0]||{};return head('التقرير اليومي','توزيع الفرق والمعدات وأعمال المواقع','<button class="btn" onclick="print()">طباعة</button>')+'<div class="cards">'+metric('فرق',d.crews?.length||0)+metric('معدات',d.equipment?.length||0)+metric('أعمال مواقع',d.siteWork?.length||0)+metric('عوائق مفتوحة',kind('obstacle').filter(x=>x.status==='مفتوح').length)+'</div><div class="split"><div class="box"><div class="title">توزيع الفرق</div>'+table(['الفريق','الموقع','الحالة','المشرف'],(d.crews||[]).map(x=>'<tr><td>'+esc(x.name||x.crew)+'</td><td>'+esc(x.project||x.site||'—')+'</td><td>'+badge(x.status||'قيد التنفيذ')+'</td><td>'+esc(x.lead||x.supervisor||'—')+'</td></tr>').join(''))+'</div><div class="box"><div class="title">أعمال المواقع</div>'+(d.siteWork||[]).map(x=>'<div class="alert"><b>'+esc(x.project||x.site||x.title||'تحديث')+'</b><div class="muted">'+esc(x.work||x.text||x.description||JSON.stringify(x))+'</div></div>').join('')+'</div></div>'}
+function weekly(){return head('التقارير الأسبوعية','إنجازات الأقسام وخطة الأسبوع القادم')+'<div class="dept">'+kind('weekly').map(x=>'<div class="card"><b>'+dn(x.dept)+'</b><p class="muted">المنجز</p><p>'+esc(x.done)+'</p><p class="muted">القادم</p><p>'+esc(x.next)+'</p></div>').join('')+'</div>'}
+function people(){let e=kind('employee');return head('شؤون الموظفين',e.length+' موظفًا وعاملًا')+'<div class="cards">'+metric('الأفراد',e.length)+metric('فرق مسجلة',new Set(e.map(x=>x.crew).filter(Boolean)).size)+metric('وثائق خلال 30 يومًا',e.filter(x=>x.docExpiryDays<=30).length)+metric('طلبات موارد بشرية',kind('hrrequest').length)+'</div><div class="box">'+table(['الرقم','الاسم','الوظيفة','القسم','الفريق','غياب','انتهاء الوثائق'],e.map(x=>'<tr><td>'+x.id+'</td><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.job)+'</td><td>'+dn(x.dept)+'</td><td>'+esc(x.crew)+'</td><td>'+x.absentDays+'</td><td>'+x.docExpiryDays+' يوم</td></tr>').join(''))+'</div>'}
+function fleet(){let v=kind('vehicle');return head('الورشة والمركبات',v.length+' مركبة')+'<div class="cards">'+metric('المركبات',v.length)+metric('جاهزة',v.filter(x=>x.status==='جاهزة').length)+metric('صيانة',kind('repair').length)+metric('حركات المركبات',kind('vehiclemove').length)+'</div><div class="box">'+table(['المركبة','النوع','الحالة','سولار شهري','انتهاء الوثائق'],v.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.type)+'</td><td>'+badge(x.status)+'</td><td>'+x.dieselMonth+' لتر</td><td>'+x.docExpiryDays+' يوم</td></tr>').join(''))+'</div>'}
+function stock(){let a=kind('material');return head('المستودع','أصناف وحركات المخزون')+'<div class="cards">'+metric('الأصناف',a.length)+metric('حركات المخزون',kind('stockmove').length)+metric('حركات مواد',kind('material').length)+metric('نواقص مسجلة',a.filter(x=>x.status==='نقص').length)+'</div><div class="box">'+table(['الصنف','الوحدة','الرصيد','الموقع'],a.map(x=>'<tr><td>'+esc(x.name||x.item)+'</td><td>'+esc(x.unit)+'</td><td>'+esc(x.quantity??x.qty??x.balance??'—')+'</td><td>'+esc(x.location)+'</td></tr>').join(''))+'</div>'}
+function subs(){let s=kind('subcontractor'),c=kind('subclaim');return head('مقاولو الباطن','الإسنادات والمستخلصات والتقييم')+'<div class="dept">'+s.map(x=>'<div class="card"><b>'+esc(x.name)+'</b><p class="muted">'+esc(x.specialty)+'</p><p>التقييم: '+x.manualRating+'/5</p><p class="muted">'+esc(x.manager)+'</p></div>').join('')+'</div><div class="box" style="margin-top:14px">'+table(['المقاول','المشروع','القيمة','المعتمد','المصروف','الحالة','منتظر لدى'],c.map(x=>'<tr><td>'+esc(s.find(z=>z.id===x.subcontractorId)?.name)+'</td><td>'+esc(proj(x.projectId).name||x.projectId)+'</td><td>'+m(x.amount)+'</td><td>'+m(x.approved)+'</td><td>'+m(x.paid)+'</td><td>'+badge(x.status)+'</td><td>'+esc(x.waitingOn)+'</td></tr>').join(''))+'</div>'}
+function risks(){return head('المخاطر','الاحتمال والتأثير وإجراءات المعالجة')+'<div class="box">'+table(['الخطر','القسم','الاحتمال','التأثير','المؤشر','التخفيف'],kind('risk').map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+dn(x.dept)+'</td><td>'+x.probability+'/5</td><td>'+x.impact+'/5</td><td>'+badge((x.probability||0)*(x.impact||0)+' / 25')+'</td><td>'+esc(x.mitigation)+'</td></tr>').join(''))+'</div>'}
+function backup(){return head('النسخ الاحتياطي','تنزيل كامل البيانات واستعراض ملف JSON','<button class="btn blue" onclick="backupFile()">تنزيل نسخة كاملة</button>')+'<div class="split"><div class="box"><div class="title">نسخة المنصة</div><p class="muted">'+all.length+' سجلًا بصيغة JSON</p><button class="btn blue" onclick="backupFile()">تنزيل JSON</button><p id="last" class="muted">'+(localStorage.lastBackup||'لم يتم التنزيل بعد')+'</p></div><div class="box"><div class="title">فحص ملف للاستعادة</div><p class="muted">اختر JSON لمعاينة عدد السجلات. الاستعادة إلى قاعدة بيانات تحتاج إعداد خادم.</p><input type="file" accept=".json,application/json" onchange="checkFile(this)"><div id="fileinfo" class="muted"></div></div></div><div class="box"><b>تصدير CSV متوافق مع Excel</b><p><button class="btn" onclick="exportData(\'projects\')">المشاريع</button> <button class="btn" onclick="exportData(\'claims\')">المستخلصات</button> <button class="btn" onclick="exportData(\'obstacles\')">العوائق</button></p></div><div class="foot">نسخة أولية محلية. الدخول متعدد المستخدمين والحفظ المركزي يتطلبان خدمة خادم وقاعدة بيانات.</div>'}
+function detail(t,id){let x=t==='project'?proj(id):kind(t).find(a=>a.id===id);if(!x)return;let rows=t==='project'?[['القسم',dn(x.dept)],['الحي',x.district],['الحالة',x.status],['المرحلة',x.stage],['الإنجاز',x.progress+'%'],['المخطط',x.plannedProgress+'%'],['القيمة',m(x.value)],['التكلفة',m(x.cost)],['الربح / الخسارة',m(x.value-x.cost)],['مدير المشروع',x.projectManager],['المشرف',x.supervisor],['الكمية',x.qtyDone+' / '+x.qtyTotal+' '+x.qtyUnit],['سبب التأخير',x.delayReason]]:Object.entries(x).filter(([k,v])=>typeof v!=='object');document.getElementById('modal').innerHTML='<div class="modalbg" onclick="if(event.target===this)this.innerHTML=\'\'"><div class="modal"><button class="btn close" onclick="document.getElementById(\'modal\').innerHTML=\'\'">إغلاق</button><h2>'+esc(t==='project'?x.name:x.title||x.id)+'</h2><div class="modalgrid">'+rows.map(([a,b])=>'<div><small>'+esc(a)+'</small><b>'+esc(b)+'</b></div>').join('')+'</div></div></div>'}
+function backupFile(){let b=new Blob([JSON.stringify({...DB,backupCreatedAt:new Date().toISOString()},null,2)],{type:'application/json'});download(b,'منصة-متابعة-المشاريع-'+new Date().toISOString().slice(0,10)+'.json');localStorage.lastBackup='آخر تنزيل: '+new Date().toLocaleString('ar-SA');let e=document.getElementById('last');if(e)e.textContent=localStorage.lastBackup}
+function checkFile(el){let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);document.getElementById('fileinfo').textContent='ملف صالح · '+(d.items?.length||0)+' سجلًا · معاينة فقط'}catch{document.getElementById('fileinfo').textContent='ملف JSON غير صالح'}};r.readAsText(el.files[0])}
+function exportData(k){let heads=[],rows=[];if(k==='projects'){heads=['الرقم','المشروع','القسم','الحي','الحالة','الإنجاز','المخطط','القيمة','التكلفة','سبب التأخير'];rows=P.map(x=>[x.id,x.name,dn(x.dept),x.district,x.status,x.progress,x.plannedProgress,x.value,x.cost,x.delayReason])}else if(k==='claims'){heads=['الرقم','المشروع','القسم','المبلغ','المعتمد','المصروف','الحالة','منتظر لدى'];rows=kind('claim').map(x=>[x.id,proj(x.projectId).name,x.dept,x.amount,x.approved,x.paid,x.status,x.waitingOn])}else{heads=['الرقم','العائق','المشروع','القسم','المسؤول','الحالة','الرد'];rows=kind('obstacle').map(x=>[x.id,x.title,x.projectId,x.dept,x.ownerDept,x.status,x.ownerReply])}let csv='\ufeff'+[heads,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'بيانات-'+k+'.csv')}
+function loginPage(){document.getElementById('menu').innerHTML='';document.getElementById('topTitle').textContent='تسجيل الدخول';document.getElementById('sessionBtn').style.display='none';document.getElementById('view').innerHTML='<div style="max-width:470px;margin:8vh auto"><div class="box"><h1 style="font-size:22px">تسجيل الدخول</h1><p class="muted">الدخول بحساب تمت إضافته إلى مشروع الشركة.</p><form onsubmit="event.preventDefault();signIn()"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="username" style="display:block;width:100%;padding:11px;margin:7px 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)"><label>كلمة المرور</label><input id="password" type="password" required autocomplete="current-password" style="display:block;width:100%;padding:11px;margin:7px 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)"><button class="btn blue" id="loginButton" type="submit">دخول</button><div id="loginMessage" class="muted"></div></form><p class="muted">لا يوجد تسجيل عام. ينشئ المالك الحسابات من لوحة إدارة المستخدمين في Supabase.</p></div></div>'}async function signIn(){const e=document.getElementById('email').value,p=document.getElementById('password').value,b=document.getElementById('loginButton'),m0=document.getElementById('loginMessage');b.disabled=true;m0.textContent='جارٍ التحقق…';const {data,error}=await client.auth.signInWithPassword({email:e,password:p});if(error){m0.textContent='تعذر الدخول: '+error.message;b.disabled=false;return}authUser=data.user;await loadCloud()}async function loadCloud(){const {data,error}=await client.from('platform_items').select('kind,item_id,dept,data');if(error){authUser=null;loginPage();document.getElementById('loginMessage').textContent='تعذر تحميل البيانات: '+error.message;return}DB={...DB,items:(data||[]).map(x=>({kind:x.kind,id:x.item_id,data:x.data}))};all=DB.items;document.getElementById('sessionBtn').style.display='';draw()}async function logout(){if(client)await client.auth.signOut();authUser=null;draw()}async function startSupabase(){if(!window.supabase){loginPage();document.getElementById('loginMessage').textContent='تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت.';return}client=window.supabase.createClient(SB_URL,SB_KEY);client.auth.onAuthStateChange((_event,session)=>{if(session){authUser=session.user;loadCloud()}else{authUser=null;draw()}});const {data:{session}}=await client.auth.getSession();if(session){authUser=session.user;await loadCloud()}else draw()}function download(b,n){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function theme(){document.body.classList.toggle('dark');localStorage.dark=document.body.classList.contains('dark')}if(localStorage.dark==='true')document.body.classList.add('dark');startSupabase();
+</script></html>
