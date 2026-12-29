@@ -43,6 +43,20 @@ button,input,select,textarea{max-width:100%;}
  .card strong{font-size:17px;}
 }
 
+
+/* القائمة الرئيسية أفقية أعلى الصفحة بدل الشريط الجانبي */
+.app{display:flex;flex-direction:column;min-height:100vh;}
+.side{width:100%;flex:0 0 auto;padding:10px 16px 8px;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff20;}
+.logo{font-size:16px;padding:4px 8px 9px;}
+.menu{display:flex;flex-direction:row;gap:7px;overflow-x:auto;overflow-y:hidden;padding:3px 0 6px;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+.menu button{display:block;flex:0 0 auto;width:auto;text-align:center;white-space:nowrap;padding:9px 13px;}
+.main{width:100%;min-width:0;flex:1;}
+@media(max-width:650px){
+ .side{width:100%;padding:8px 9px 6px;}
+ .logo{font-size:15px;text-align:center;padding:4px 4px 8px;}
+ .menu{gap:5px;}
+ .menu button{font-size:12px;padding:9px 11px;}
+}
 </style><div class="app"><aside class="side"><div class="logo">منصة متابعة المشاريع</div><nav class="menu" id="menu"></nav></aside><main class="main"><header class="top"><b id="topTitle">لوحة صاحب الشركة</b><div><button class="btn" onclick="theme()">◐</button> <button class="btn" id="sessionBtn" onclick="openAuth()">تسجيل الدخول</button></div></header><div id="importToolbar" style="display:none;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)"><button class="btn blue" id="importBtn" onclick="openImportForm()" style="display:block;width:100%;max-width:260px;margin:0 auto">استيراد Excel</button></div><div class="wrap" id="view"></div></main></div><div id="modal"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script>
 let DB={
   "activity": [
